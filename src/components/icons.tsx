@@ -711,3 +711,47 @@ export function DevtoIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function PyTorchIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path
+        d="M16.5 3a.75.75 0 0 1 .75.75v.008a3.75 3.75 0 0 1-6.19 2.89L9.5 8.21A6 6 0 1 0 18 13.5a.75.75 0 0 1 1.5 0 7.5 7.5 0 1 1-10.61-6.86l1.59-1.59A3.75 3.75 0 0 1 16.5 3z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+export function SupabaseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path
+        d="M21.362 9.354H12.03V1.597a.78.78 0 0 0-1.378-.514L1.792 12.875a.78.78 0 0 0 .616 1.27h9.332v7.757a.78.78 0 0 0 1.378.514l8.86-11.792a.78.78 0 0 0-.616-1.27z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+export function ComputerVisionIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path
+        d="M2.25 9a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H3.75v2.25a.75.75 0 0 1-1.5 0V9zm18.75 0a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0V9zM3 15a.75.75 0 0 1 .75.75v2.25h2.25a.75.75 0 0 1 0 1.5h-3A.75.75 0 0 1 2.25 18.75v-3A.75.75 0 0 1 3 15zm18 0a.75.75 0 0 0-.75.75v2.25h-2.25a.75.75 0 0 0 0 1.5h3A.75.75 0 0 0 21.75 18.75v-3A.75.75 0 0 0 21 15zM12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm-2.25 3.75a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+export function LLMIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path
+        d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm6 14l1.2 2.8L22 20l-2.8 1.2L18 24l-1.2-2.8L14 20l2.8-1.2L18 16zM6 14l1.2 2.8L10 18l-2.8 1.2L6 22l-1.2-2.8L2 18l2.8-1.2L6 14z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}

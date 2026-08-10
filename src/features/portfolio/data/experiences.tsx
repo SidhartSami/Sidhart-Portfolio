@@ -8,27 +8,6 @@ import type { Experience } from "@/features/portfolio/types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
-    id: "highbrow-studios",
-    companyName: "Highbrow Studios",
-    companyIcon: <BriefcaseBusinessIcon strokeWidth={1.8} />,
-    location: "Karachi, Pakistan",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "Co-Founder",
-        employmentPeriod: {
-          start: "09.2025",
-          end: "03.2026",
-        },
-        employmentType: "Self-employed",
-        description: `Mobile development studio. Built and published WalkOver on the Google Play Store. (Play Store publisher account under Highbrow Studios.)`,
-        icon: <LightbulbIcon />,
-        isExpanded: true,
-      },
-    ],
-  },
-  {
     id: "mujaddid-al-fsani",
     companyName: "Mujaddid Al-Fsani Welfare Organization",
     companyIcon: <BriefcaseBusinessIcon strokeWidth={1.8} />,

@@ -12,7 +12,7 @@ export function NavItemGitHub() {
       nativeButton={false}
       render={
         <a
-          href={addQueryParams("https://sidhart-sami.vercel.app", UTM_PARAMS)}
+          href={addQueryParams("https://sidhartsami.dev", UTM_PARAMS)}
           target="_blank"
           rel="noopener"
           aria-label="Portfolio"

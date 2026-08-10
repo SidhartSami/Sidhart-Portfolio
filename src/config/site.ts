@@ -6,7 +6,7 @@ import { USER } from "@/features/portfolio/data/user"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://sidhartsami.com",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://sidhartsami.dev",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -14,7 +14,7 @@ export const SITE_INFO = {
 
 export const LICENSE = {
   name: "MIT License",
-  url: "https://github.com/SidhartSami/chanhdai.com/blob/main/LICENSE",
+  url: "https://github.com/SidhartSami/Sidhart-Portfolio/blob/main/LICENSE",
 }
 
 export const META_THEME_COLORS = {
@@ -33,9 +33,9 @@ export const MOBILE_NAV: NavItem<Route>[] = [
 
 export const GITHUB_USERNAME = SOCIAL.github.handle
 export const X_HANDLE = SOCIAL.x.handle
-export const SOURCE_CODE_GITHUB_REPO = "SidhartSami/chanhdai.com"
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/SidhartSami/chanhdai.com"
+export const SOURCE_CODE_GITHUB_REPO = "SidhartSami/Sidhart-Portfolio"
+export const SOURCE_CODE_GITHUB_URL = "https://github.com/SidhartSami/Sidhart-Portfolio"
 
 export const UTM_PARAMS = {
-  utm_source: "sidhartsami.com",
+  utm_source: "sidhartsami.dev",
 }

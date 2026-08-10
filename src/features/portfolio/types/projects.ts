@@ -20,6 +20,10 @@ export type Project = {
   description?: string
   /** Logo image URL (absolute or path under /public). */
   logo?: string
+  /** Highlight badge text (e.g. 1st Place — Google AI Seekho 2026). */
+  badge?: string
+  /** Project tagline / highlight summary. */
+  tagline?: string
   /** Whether the project card is expanded by default in the UI. */
   isExpanded?: boolean
 }
