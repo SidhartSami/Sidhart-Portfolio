@@ -16,7 +16,7 @@ export const EXPERIENCES: Experience[] = [
     companyIcon: <GraduationCapIcon strokeWidth={1.8} />,
     companyWebsite: "https://khi.nu.edu.pk",
     location: "Karachi, Pakistan",
-    locationType: "On-site",
+    locationType: "Hybrid",
     positions: [
       {
         id: "sta-fall-2026",
@@ -102,7 +102,7 @@ export const VOLUNTEERING: Experience[] = [
     companyName: "Mission Meow",
     companyIcon: <LightbulbIcon strokeWidth={1.8} />,
     location: "Karachi, Pakistan",
-    locationType: "Remote",
+    locationType: "Hybrid",
     positions: [
       {
         id: "1",
