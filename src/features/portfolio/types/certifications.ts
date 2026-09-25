@@ -27,4 +27,8 @@ export type Certification = {
    * Optional list of individual courses completed as part of this certificate.
    */
   courses?: string[]
+  /**
+   * Whether the courses list is expanded by default.
+   */
+  isExpanded?: boolean
 }

@@ -1,0 +1,50 @@
+# Sidhart Sami
+
+> AI Engineer & Full Stack Developer pursuing Computer Science at FAST-NUCES Karachi. Winner of 1st Place at Google AI Seekho 2026 Hackathon (PKR 50,000 for LumenPath). Specializing in AI agent pipelines, machine learning, medical imaging deep learning, and high-performance software engineering.
+
+## Summary
+
+- **Name**: Sidhart Sami
+- **Role**: AI Engineer & Full Stack Developer
+- **University**: FAST-NUCES (National University of Computer and Emerging Sciences), Karachi Campus (2023–2027)
+- **Degree**: Bachelor of Science in Computer Science
+- **Location**: Karachi, Pakistan
+- **Website**: https://sidhartsami.dev
+- **GitHub**: https://github.com/SidhartSami
+- **LinkedIn**: https://www.linkedin.com/in/sidhart-sami/
+- **X (Twitter)**: https://x.com/sidhart_builds
+- **Dev.to**: https://dev.to/sidhart_samir
+
+## Core Technical Skills
+
+- **Languages**: Python, C++, TypeScript, JavaScript, Kotlin, SQL
+- **AI & Machine Learning**: Deep Learning, Reinforcement Learning, Weakly Supervised Learning, Medical Imaging, Computer Vision, Agentic Workflows, PyTorch, Scikit-learn
+- **Web & Mobile**: Next.js, React, Tailwind CSS, FastAPI, Node.js, Jetpack Compose, Android
+- **Databases & Cloud**: PostgreSQL, Supabase, Firebase / Firestore, MongoDB, Docker
+
+## Featured Projects
+
+- [LumenPath](https://github.com/SidhartSami/lumenpath-indoor-ar-nav): 1st Place Winner — Google AI Seekho 2026 Hackathon. Hardware-free indoor AR navigation built with Next.js 16, React 19, TypeScript, Zustand, Supabase, and native browser motion/orientation APIs.
+- [WalkOver](https://github.com/SidhartSami/WalkOver): Social fitness app live on Google Play Store. Features real-time GPS territory claiming with computational geometry on Firestore NoSQL. Built with Kotlin and Jetpack Compose.
+- [Burst](https://github.com/SidhartSami/Burst): Multi-interface bandwidth bonding download manager maximizing network throughput via concurrent chunk streaming. Built with Python and FastAPI.
+
+## Research Underway
+
+- **HCC Cross-Modality Detection (ISBI / IPMI 2027)**: Cross-modality pipeline detecting hepatocellular carcinoma (HCC) in intra-operative CT when tumors are only visible on pre-operative MRI. Uses 3D deep learning and SPARS reinforcement learning for weakly supervised lesion localization. Collaboration with Dr. Shaheer U. Saeed (Queen Mary University of London).
+- **Weakly Supervised Prostate MRI Segmentation (FYP)**: Weakly supervised reinforcement learning system requiring only image-level labels for prostate cancer segmentation. Evaluated on public datasets including PI-CAI. Supervised by Dr. Anum Qureshi (FAST-NUCES) and Dr. Shaheer U. Saeed (QMUL).
+
+## Teaching & Leadership
+
+- **FAST-NUCES Student Teaching Assistant (STA)**:
+  - *Fall 2026*: Design & Analysis of Algorithms (Sir Kamran Ali) & Software Engineering (Ms. Muntaha)
+  - *Fall 2025*: Data Structures (Sir Basit Ali) & Discrete Structures (Dr. Nouman Durrani)
+  - *Spring 2025*: Digital Logic Design (Ms. Rabia Tabassum) & Computing Ethics (Ms. Wajeeha Raheeq)
+- **Mission Meow**: Co-Founder of community stray animal welfare initiative in Karachi.
+- **ML Toppers**: Co-Founder & Mentor, taught Python and Scikit-learn to undergraduate peers.
+
+## Honors & Awards
+
+- 1st Place Winner — Google AI Seekho 2026 Hackathon (PKR 50,000)
+- Dean's Honor List — FAST-NUCES (Fall 2026, GPA: 3.63)
+- Bronze Medal — 10th Design, Manufacturing, and Application Award 2022
+- 2nd Prize — Business Startup Competition 2019

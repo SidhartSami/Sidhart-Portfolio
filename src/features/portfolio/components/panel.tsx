@@ -30,11 +30,12 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
 }
 
 function PanelTitle({
-  className,
+  as = "h2",
   asChild = false,
+  className,
   ...props
-}: React.ComponentProps<"h2"> & { asChild?: boolean }) {
-  const Comp = asChild ? Slot.Root : "h2"
+}: React.ComponentProps<"h2"> & { as?: "h2" | "div"; asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : as
 
   return (
     <Comp

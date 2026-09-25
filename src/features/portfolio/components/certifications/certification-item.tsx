@@ -3,7 +3,6 @@ import { format } from "date-fns"
 import { ArrowUpRightIcon, CircleCheckBigIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Separator } from "@/components/base/ui/separator"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,
@@ -12,8 +11,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/base/ui/collapsible"
+import { Separator } from "@/components/base/ui/separator"
 import { Prose } from "@/components/base/ui/typography"
-
 import {
   AccentureIcon,
   AnimationsDevIcon,
@@ -44,8 +43,16 @@ export function CertificationItem({
   certification: Certification
 }) {
   return (
-    <div className="group/certification-item relative before:absolute before:left-3 before:h-full before:w-px before:bg-border py-2">
-      <Collapsible defaultOpen={false} disabled={!certification.courses}>
+    <div
+      className={cn(
+        "group/certification-item relative py-2 before:absolute before:left-3 before:h-full before:w-px before:bg-border",
+        className
+      )}
+    >
+      <Collapsible
+        defaultOpen={certification.isExpanded}
+        disabled={!certification.courses}
+      >
         <CollapsibleTrigger
           className={cn(
             "group block w-full text-left",
@@ -62,7 +69,7 @@ export function CertificationItem({
                 width={32}
                 height={32}
                 quality={100}
-                className="flex size-6 shrink-0 select-none dark:grayscale rounded-md border border-muted-foreground/15"
+                className="flex size-6 shrink-0 rounded-md border border-muted-foreground/15 select-none dark:grayscale"
                 unoptimized
                 aria-hidden
               />
@@ -81,11 +88,11 @@ export function CertificationItem({
               </div>
             )}
 
-            <h3 className="flex-1 font-medium text-balance pr-8">
+            <h3 className="flex-1 pr-8 font-medium text-balance">
               {certification.title}
             </h3>
 
-            <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4 mr-6">
+            <div className="mr-6 shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
               <CollapsibleChevronsUpDownIcon duration={0.15} />
             </div>
           </div>
@@ -108,7 +115,9 @@ export function CertificationItem({
             <div>
               <dt className="sr-only">Issued on</dt>
               <dd>
-                <time dateTime={new Date(certification.issueDate).toISOString()}>
+                <time
+                  dateTime={new Date(certification.issueDate).toISOString()}
+                >
                   {format(new Date(certification.issueDate), "dd.MM.yyyy")}
                 </time>
               </dd>
@@ -133,9 +142,12 @@ export function CertificationItem({
         <CollapsibleContent className="overflow-hidden">
           {certification.courses && (
             <Prose className="pt-2 pl-9">
-              <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground border-l border-line pl-2 mt-2">
+              <ol className="mt-2 list-inside list-decimal space-y-1 border-l border-line pl-2 text-sm text-muted-foreground">
                 {certification.courses.map((course, idx) => (
-                  <li key={idx} className="hover:text-foreground transition-colors">
+                  <li
+                    key={idx}
+                    className="transition-colors hover:text-foreground"
+                  >
                     {course}
                   </li>
                 ))}
@@ -144,13 +156,13 @@ export function CertificationItem({
           )}
         </CollapsibleContent>
 
-        <div className="absolute right-2 top-4 flex items-center gap-1.5">
+        <div className="absolute top-4 right-2 flex items-center gap-1.5">
           {certification.credentialURL && (
             <a
               href={certification.credentialURL}
               target="_blank"
               rel="noopener"
-              className="text-muted-foreground hover:text-foreground relative z-10"
+              className="relative z-10 text-muted-foreground hover:text-foreground"
               aria-label="Verify Certificate"
             >
               <ArrowUpRightIcon className="size-4" />

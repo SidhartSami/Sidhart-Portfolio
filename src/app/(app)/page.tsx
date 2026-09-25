@@ -9,7 +9,6 @@ import { Awards } from "@/features/portfolio/components/awards"
 import { Certifications } from "@/features/portfolio/components/certifications"
 import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
-import { Volunteering } from "@/features/portfolio/components/volunteering"
 import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
 import { Hello } from "@/features/portfolio/components/hello"
 import {
@@ -19,8 +18,12 @@ import {
 import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
+import { Research } from "@/features/portfolio/components/research"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
+import { Testimonials } from "@/features/portfolio/components/testimonials"
+import { Volunteering } from "@/features/portfolio/components/volunteering"
+import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { USER } from "@/features/portfolio/data/user"
 
 export const metadata: Metadata = {
@@ -47,17 +50,27 @@ export default function HomePage() {
           <Hello />
           <Separator />
 
+          <Testimonials />
+          <Separator />
+
           <TechStack />
           <Separator />
 
           <Projects />
           <Separator />
 
+          <Research />
+          <Separator />
+
           <Awards />
           <Separator />
 
-          <Experiences />
-          <Separator />
+          {EXPERIENCES.length > 0 && (
+            <>
+              <Experiences />
+              <Separator />
+            </>
+          )}
 
           <Volunteering />
           <Separator />
@@ -73,7 +86,7 @@ export default function HomePage() {
           </Suspense>
           <Separator />
 
-          <div className="flex flex-col items-center justify-center py-6 text-center text-xs text-muted-foreground border-x border-line bg-background">
+          <div className="flex flex-col items-center justify-center border-x border-line bg-background py-6 text-center text-xs text-muted-foreground">
             <p>Original design by Chanh Dai</p>
             <p>
               Credits to{" "}

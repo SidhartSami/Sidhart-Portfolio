@@ -1,11 +1,8 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useState } from "react"
-import { copyToClipboardWithEvent } from "@/utils/copy"
+import React, { useCallback, useEffect, useState } from "react"
 import { useRouter } from "@bprogress/next/app"
-import { useTiks } from "@rexa-developer/tiks/react"
 import {
-  BookmarkIcon,
   BoxIcon,
   BriefcaseBusinessIcon,
   CircleCheckBigIcon,
@@ -13,18 +10,20 @@ import {
   CrownIcon,
   DownloadIcon,
   FileTextIcon,
+  FlaskConicalIcon,
   GraduationCapIcon,
+  HeartHandshakeIcon,
+  HomeIcon,
   LayersIcon,
   LineChartIcon,
   MonitorIcon,
   MoonStarIcon,
+  QuoteIcon,
   SunMediumIcon,
   TextInitialIcon,
-  TypeIcon,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
-import { toast } from "sonner"
 
 import { trackEvent } from "@/lib/events"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
@@ -39,13 +38,11 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
+import { PROJECTS } from "@/features/portfolio/data/projects"
+import { RESEARCH_PAPERS } from "@/features/portfolio/data/research"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
-import { ChanhDaiMark, getMarkSVG } from "./chanhdai-mark"
-import { getWordmarkSVG } from "./chanhdai-wordmark"
-import {
-  SearchIcon,
-} from "./icons"
+import { SearchIcon } from "./icons"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
 
@@ -67,7 +64,7 @@ const MENU_LINKS: CommandLinkItem[] = [
     title: "Home",
     href: "/",
     kind: "page",
-    icon: <ChanhDaiMark />,
+    icon: <HomeIcon />,
     shortcut: "GH",
   },
 ]
@@ -78,56 +75,135 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     href: "/#hello",
     kind: "page",
     icon: <TextInitialIcon />,
+    keywords: ["about", "bio", "intro"],
+  },
+  {
+    title: "Recommendations",
+    href: "/#testimonials",
+    kind: "page",
+    icon: <QuoteIcon strokeWidth={1.5} />,
+    keywords: [
+      "testimonials",
+      "mentors",
+      "teachers",
+      "faculty",
+      "reviews",
+      "recommendations",
+    ],
   },
   {
     title: "Stack",
     href: "/#stack",
     kind: "page",
     icon: <LayersIcon />,
-  },
-  {
-    title: "Experience",
-    href: "/#experience",
-    kind: "page",
-    icon: <BriefcaseBusinessIcon />,
-  },
-  {
-    title: "Education",
-    href: "/#education",
-    kind: "page",
-    icon: <GraduationCapIcon />,
+    keywords: ["tech stack", "skills", "technologies", "tools", "languages"],
   },
   {
     title: "Projects",
     href: "/#projects",
     kind: "page",
     icon: <BoxIcon />,
+    keywords: ["projects", "portfolio", "work", "apps", "code"],
+  },
+  {
+    title: "Research",
+    href: "/#research",
+    kind: "page",
+    icon: <FlaskConicalIcon />,
+    keywords: [
+      "research",
+      "papers",
+      "publications",
+      "medical imaging",
+      "machine learning",
+    ],
   },
   {
     title: "Awards",
     href: "/#awards",
     kind: "page",
     icon: <CrownIcon />,
+    keywords: ["awards", "achievements", "honors", "competitions", "hackathon"],
+  },
+  {
+    title: "Experience",
+    href: "/#experience",
+    kind: "page",
+    icon: <BriefcaseBusinessIcon />,
+    keywords: [
+      "experience",
+      "teaching assistant",
+      "TA",
+      "work",
+      "jobs",
+      "fast-nuces",
+    ],
+  },
+  {
+    title: "Volunteering",
+    href: "/#volunteering",
+    kind: "page",
+    icon: <HeartHandshakeIcon />,
+    keywords: ["volunteering", "community", "mission meow", "ml toppers"],
+  },
+  {
+    title: "Education",
+    href: "/#education",
+    kind: "page",
+    icon: <GraduationCapIcon />,
+    keywords: ["education", "university", "fast nuces", "degree", "academics"],
   },
   {
     title: "Certifications",
     href: "/#certs",
     kind: "page",
     icon: <CircleCheckBigIcon />,
-  },
-  {
-    title: "Bookmarks",
-    href: "/#bookmarks",
-    kind: "page",
-    icon: <BookmarkIcon />,
+    keywords: [
+      "certifications",
+      "certificates",
+      "google",
+      "coursera",
+      "credentials",
+    ],
   },
   {
     title: "Insights",
     href: "/#insights",
     kind: "page",
     icon: <LineChartIcon />,
+    keywords: ["insights", "stats", "metrics", "analytics"],
   },
 ]
+
+const PROJECT_LINK_ITEMS: CommandLinkItem[] = PROJECTS.map((project) => ({
+  title: project.title,
+  href: project.link,
+  kind: "link",
+  icon: <BoxIcon />,
+  iconImage: project.logo,
+  keywords: [
+    project.title,
+    project.tagline ?? "",
+    ...(project.skills ?? []),
+  ].filter(Boolean),
+  openInNewTab: true,
+}))
+
+const RESEARCH_LINK_ITEMS: CommandLinkItem[] = RESEARCH_PAPERS.map((paper) => ({
+  title: paper.title,
+  href: "/#research",
+  kind: "page",
+  icon: <FlaskConicalIcon />,
+  keywords: [
+    paper.title,
+    paper.venue ?? "",
+    "research",
+    "paper",
+    "machine learning",
+    "deep learning",
+    "medical imaging",
+  ].filter(Boolean),
+}))
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
   title: item.title,
@@ -145,7 +221,7 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
     icon: <DownloadIcon />,
   },
   {
-    title: "llms.txt",
+    title: "llms.txt (AI & Agent Documentation)",
     href: "/llms.txt",
     kind: "link",
     icon: <FileTextIcon />,
@@ -168,8 +244,6 @@ export function CommandMenu({
     useState<CommandKind | null>(null)
 
   const [click] = useClickSound()
-
-  const { success: tiksSuccess } = useTiks()
 
   useHotkeys(
     "mod+k, slash",
@@ -212,22 +286,6 @@ export function CommandMenu({
       }
     },
     [router]
-  )
-
-  const handleCopyText = useCallback(
-    (text: string, message: string) => {
-      setOpen(false)
-      copyToClipboardWithEvent(text, {
-        name: "command_menu_action",
-        properties: {
-          action: "copy",
-          text: text,
-        },
-      })
-      toast.success(message)
-      tiksSuccess()
-    },
-    [tiksSuccess]
   )
 
   const createThemeHandler = useCallback(
@@ -292,33 +350,25 @@ export function CommandMenu({
             />
 
             <CommandLinkGroup
+              heading="Projects"
+              links={PROJECT_LINK_ITEMS}
+              onLinkHighlight={handleLinkHighlight}
+              onLinkSelect={handleOpenLink}
+            />
+
+            <CommandLinkGroup
+              heading="Research"
+              links={RESEARCH_LINK_ITEMS}
+              onLinkHighlight={handleLinkHighlight}
+              onLinkSelect={handleOpenLink}
+            />
+
+            <CommandLinkGroup
               heading="Social Links"
               links={SOCIAL_LINK_ITEMS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
-
-            <CommandGroup heading="Brand Assets">
-              <CommandMenuItem
-                onHighlight={handleCommandHighlight}
-                onSelect={() => {
-                  handleCopyText(getMarkSVG(), "Mark as SVG copied")
-                }}
-              >
-                <ChanhDaiMark />
-                Copy Mark as SVG
-              </CommandMenuItem>
-
-              <CommandMenuItem
-                onHighlight={handleCommandHighlight}
-                onSelect={() => {
-                  handleCopyText(getWordmarkSVG(), "Logotype as SVG copied")
-                }}
-              >
-                <TypeIcon />
-                Copy Logotype as SVG
-              </CommandMenuItem>
-            </CommandGroup>
 
             <CommandGroup heading="Theme">
               <CommandMenuItem
@@ -468,7 +518,7 @@ function CommandLinkGroup({
 
         return (
           <CommandMenuItem
-            key={link.href}
+            key={link.href + link.title}
             keywords={link.keywords}
             onHighlight={() => onLinkHighlight(link)}
             onSelect={() => onLinkSelect(link.href, link.openInNewTab)}
@@ -513,7 +563,9 @@ function CommandMenuFooter({
       <div className="flex h-10" />
 
       <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 rounded-b-2xl px-4 text-xs font-medium">
-        <ChanhDaiMark className="size-6 text-muted-foreground" />
+        <span className="font-mono text-xs text-muted-foreground select-none">
+          Sidhart Sami
+        </span>
 
         <div className="flex items-center gap-2 max-sm:hidden">
           <span>{ENTER_ACTION_LABELS[selectedCommandKind ?? "page"]}</span>

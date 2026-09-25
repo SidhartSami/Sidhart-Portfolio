@@ -30,7 +30,11 @@ export function AwardItem({
   const canExpand = !!award.description
 
   return (
-    <Collapsible className={className} disabled={!canExpand}>
+    <Collapsible
+      className={className}
+      defaultOpen={award.isExpanded}
+      disabled={!canExpand}
+    >
       <div className="flex items-center hover:bg-accent-muted">
         <div
           className={cn(

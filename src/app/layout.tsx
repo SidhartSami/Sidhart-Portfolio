@@ -24,21 +24,6 @@ function getWebSiteJsonLd(): WithContext<WebSite> {
   }
 }
 
-// Thanks @shadcn-ui, @tailwindcss
-const darkModeScript = String.raw`
-  try {
-    if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', '${META_THEME_COLORS.dark}')
-    }
-  } catch (_) {}
-
-  try {
-    if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
-      document.documentElement.classList.add('os-macos')
-    }
-  } catch (_) {}
-`
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   title: {
@@ -74,6 +59,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: `${USER.displayName} – ${USER.jobTitle}`,
+    description: SITE_INFO.description,
+    creator: "@sidhart_builds",
+    site: "@sidhart_builds",
     images: [SITE_INFO.ogImage],
   },
   icons: {
@@ -111,7 +100,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/js/dark-mode-init.js" suppressHydrationWarning />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/js/avatar-lights-init.js" suppressHydrationWarning />
         <JsonLdScript data={getWebSiteJsonLd()} />
         {ADSENSE_CLIENT && (

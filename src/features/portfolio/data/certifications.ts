@@ -17,6 +17,7 @@ export const CERTIFICATIONS: Certification[] = [
       "The Nuts and Bolts of Machine Learning",
       "Google Advanced Data Analytics Capstone",
     ],
+    isExpanded: true,
   },
   {
     title: "IBM Data Science Professional Certificate",

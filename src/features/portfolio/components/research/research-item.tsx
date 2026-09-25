@@ -1,0 +1,86 @@
+import { FlaskConicalIcon } from "lucide-react"
+
+import { Tag } from "@/components/ui/tag"
+import {
+  Collapsible,
+  CollapsibleChevronsUpDownIcon,
+} from "@/components/base/collapsible-animated"
+import {
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/base/ui/collapsible"
+import { Prose } from "@/components/base/ui/typography"
+import { Markdown } from "@/components/markdown"
+
+import type { ResearchPaper } from "../../data/research"
+
+export function ResearchItem({
+  className,
+  paper,
+}: {
+  className?: string
+  paper: ResearchPaper
+}) {
+  return (
+    <Collapsible className={className} defaultOpen={paper.isExpanded}>
+      <div className="group/research flex items-center hover:bg-accent-muted">
+        <div className="mx-4 flex size-6 shrink-0 items-center justify-center rounded-lg border border-muted-foreground/15 bg-muted text-muted-foreground ring-1 ring-line ring-offset-1 ring-offset-background select-none">
+          <FlaskConicalIcon className="size-4" />
+        </div>
+
+        <div className="flex-1 border-l border-dashed border-line">
+          <CollapsibleTrigger className="flex w-full items-center gap-2 p-4 pr-2 text-left">
+            <div className="flex-1">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <h3 className="leading-snug font-medium text-balance">
+                  {paper.title}
+                </h3>
+                {paper.badge && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-line bg-accent-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
+                    {paper.badge}
+                  </span>
+                )}
+              </div>
+
+              {paper.collaborators && paper.collaborators.length > 0 && (
+                <p className="mb-1 text-xs font-medium text-muted-foreground">
+                  Collaborator: {paper.collaborators.join(", ")}
+                </p>
+              )}
+
+              {paper.supervisors && paper.supervisors.length > 0 && (
+                <p className="mb-1 text-xs font-medium text-muted-foreground">
+                  Supervisors: {paper.supervisors.join(" · ")}
+                </p>
+              )}
+            </div>
+
+            <div className="shrink-0 text-muted-foreground [&_svg]:size-4">
+              <CollapsibleChevronsUpDownIcon duration={0.15} />
+            </div>
+          </CollapsibleTrigger>
+        </div>
+      </div>
+
+      <CollapsibleContent className="overflow-hidden">
+        <div className="space-y-4 border-t border-line p-4">
+          {paper.description && (
+            <Prose>
+              <Markdown>{paper.description}</Markdown>
+            </Prose>
+          )}
+
+          {paper.skills.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {paper.skills.map((skill, index) => (
+                <li key={index} className="flex">
+                  <Tag>{skill}</Tag>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
