@@ -12,4 +12,15 @@ export const AWARDS: Award[] = [
       "https://www.linkedin.com/feed/update/urn:li:activity:7492487767545913347/",
     isExpanded: true,
   },
+  {
+    id: "nascon-2026-3mt",
+    prize: "Merit List",
+    title: "3MT (Three Minute Thesis) at NASCON'26",
+    date: "2026",
+    grade: "National Competition",
+    description: `Received the **Merit Award** at NASCON'26 Islamabad in the 3MT (Three Minute Thesis) competition for research on **weakly supervised intra-operative tumour localisation**, presented in three minutes to a general audience.`,
+    referenceLink:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7520817249201401856/",
+    isExpanded: false,
+  },
 ]
