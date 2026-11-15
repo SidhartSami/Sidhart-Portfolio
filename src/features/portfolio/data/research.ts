@@ -18,9 +18,10 @@ export type ResearchPaper = {
 export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     id: "hcc-cross-modality",
-    title: "HCC Cross-Modality Detection",
-    badge: "Target ISBI / IPMI 2027",
-    venue: "Targeting ISBI / IPMI 2027",
+    title:
+      "Reinforcing Intra-operative Tumour Localisation with Weak Supervision from Pre-operative Appearances",
+    venue: "Submitted to a conference (name withheld until acceptance)",
+    referenceLink: "https://arxiv.org/pdf/2610.31253",
     collaborators: [
       "Dr. Shaheer U. Saeed (Queen Mary University of London, formerly UCL)",
     ],
@@ -34,13 +35,12 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
       "CT & MRI Imaging",
       "PyTorch",
     ],
-    description: `Cross-modality deep learning pipeline detecting hepatocellular carcinoma (HCC) in intra-operative CT when tumours are only clearly visible on pre-operative MRI. Leverages domain adaptation and SPARS reinforcement learning for weakly supervised lesion localisation without pixel-level annotations. Ongoing research in collaboration with Dr. Shaheer U. Saeed (Queen Mary University of London, formerly UCL).`,
+    description: `Cross-modality deep learning pipeline detecting hepatocellular carcinoma (HCC) in intra-operative CT when tumours are only clearly visible on pre-operative MRI. Leverages domain adaptation and SPARS reinforcement learning for weakly supervised lesion localisation without pixel-level annotations. Preprint-ready and submitted to a conference (venue withheld until acceptance). Research in collaboration with Dr. Shaheer U. Saeed (Queen Mary University of London, formerly UCL).`,
     isExpanded: true,
   },
   {
     id: "prostate-cancer-segmentation-fyp",
     title: "Weakly Supervised Prostate MRI Segmentation (FYP)",
-    badge: "Final Year Project (FYP)",
     venue: "Undergraduate Thesis & Research",
     supervisors: [
       "Dr. Anum Qureshi (Internal Supervisor, FAST-NUCES)",
