@@ -1,8 +1,6 @@
 import {
-  BinaryIcon,
   BriefcaseBusinessIcon,
   CodeXmlIcon,
-  CpuIcon,
   GraduationCapIcon,
   LightbulbIcon,
 } from "lucide-react"
@@ -19,77 +17,41 @@ export const EXPERIENCES: Experience[] = [
     locationType: "Hybrid",
     positions: [
       {
-        id: "sta-fall-2026",
-        title: "Student Teaching Assistant — DAA & Software Engineering",
+        id: "sta",
+        title: "Student Teaching Assistant",
         employmentPeriod: {
-          start: "08.2026",
+          start: "01.2025",
         },
         employmentType: "Part-time",
-        icon: <CodeXmlIcon />,
-        description: `- **Design & Analysis of Algorithms (DAA)** — *Instructor: Sir Kamran Ali*
-  - Mentor students in asymptotic complexity analysis, divide-and-conquer, greedy techniques, dynamic programming, and advanced graph algorithms.
-  - Conduct tutorial sessions to break down complex algorithmic problems, clarify proofs of correctness, and evaluate problem-solving assignments and coding assessments.
-- **Software Engineering (SE)** — *Instructor: Ms. Muntaha*
-  - Guide student development teams through Agile/Scrum sprint cycles, requirements engineering, architectural design patterns, and UML system modeling.
-  - Review software requirements specifications (SRS), project proposals, and sprint deliverables while enforcing clean code standards and version control best practices.`,
+        icon: <GraduationCapIcon />,
+        description: `Teaching assistant across six courses, supporting instructors with tutorials, grading, and project reviews.
+
+- **Design & Analysis of Algorithms** (Fall 2026) — *Instructor: Sir Kamran Ali*
+  - Mentor students in complexity analysis, divide-and-conquer, greedy techniques, dynamic programming, and graph algorithms; run tutorials and evaluate assignments.
+- **Software Engineering** (Fall 2026) — *Instructor: Ms. Muntaha*
+  - Guide student teams through Agile/Scrum sprints, requirements engineering, design patterns, and UML; review SRS documents and sprint deliverables.
+- **Data Structures** (Fall 2025) — *Instructor: Sir Basit Ali*
+  - Supported students implementing trees, heaps, hash tables, and graphs in C++; graded assignments and reviewed final term projects.
+- **Discrete Structures** (Fall 2025) — *Instructor: Dr. Nouman Durrani*
+  - Assisted with logic, set theory, combinatorics, proof methods, and recurrence relations; graded problem sets with detailed feedback.
+- **Digital Logic Design** (Spring 2025) — *Instructor: Ms. Rabia Tabassum*
+  - Evaluated lab quizzes and circuit assignments; ran tutorials on Boolean algebra, Karnaugh maps, and combinational and sequential circuits.
+- **Computing Ethics & Professional Practices** (Spring 2025) — *Instructor: Ms. Wajeeha Raheeq*
+  - Facilitated discussions on ethics, intellectual property, and data privacy; evaluated written case studies.`,
         skills: [
           "Algorithms",
           "Dynamic Programming",
-          "Graph Theory",
-          "Software Engineering",
-          "Agile Methodologies",
-          "System Design",
-          "UML",
-        ],
-        isExpanded: true,
-      },
-      {
-        id: "sta-fall-2025",
-        title:
-          "Student Teaching Assistant — Data Structures & Discrete Structures",
-        employmentPeriod: {
-          start: "07.2025",
-          end: "12.2025",
-        },
-        employmentType: "Part-time",
-        icon: <BinaryIcon />,
-        description: `- **Data Structures (BCS-3F)** — *Instructor: Sir Basit Ali*
-  - Supported students in implementing and optimizing linear and non-linear data structures (trees, heaps, hash tables, graphs) in C++.
-  - Evaluated and graded coding assignments, reviewed project proposals, and conducted technical evaluations and code reviews for final term projects.
-- **Discrete Structures (BCS-3F)** — *Instructor: Dr. Nouman Durrani*
-  - Assisted students with propositional and predicate logic, set theory, combinatorics, proof methods, and recurrence relations.
-  - Graded problem sets and assessed analytical project submissions, providing detailed feedback to reinforce theoretical concepts.`,
-        skills: [
           "Data Structures",
           "C++",
           "Discrete Mathematics",
-          "Combinatorics",
           "Graph Theory",
-          "Logic & Proofs",
-        ],
-      },
-      {
-        id: "sta-spring-2025",
-        title: "Student Teaching Assistant — Digital Logic Design & Ethics",
-        employmentPeriod: {
-          start: "01.2025",
-          end: "08.2025",
-        },
-        employmentType: "Part-time",
-        icon: <CpuIcon />,
-        description: `- **Digital Logic Design (DLD)** — *Instructor: Ms. Rabia Tabassum*
-  - Assisted course instructor by evaluating lab quizzes and circuit design assignments, and providing targeted academic support.
-  - Facilitated one-on-one and group tutorial sessions covering Boolean algebra, Karnaugh maps, combinational logic, and sequential synchronous circuits.
-- **Computing Ethics & Professional Practices** — *Instructor: Ms. Wajeeha Raheeq*
-  - Facilitated assessment reviews and discussions examining ethical dilemmas, intellectual property, data privacy, and responsible engineering practices.
-  - Evaluated written case studies and assignments to foster critical thinking and adherence to professional computing codes of conduct.`,
-        skills: [
+          "Software Engineering",
+          "Agile Methodologies",
+          "UML",
           "Digital Logic Design",
-          "Boolean Algebra",
-          "Circuit Analysis",
           "Computing Ethics",
-          "Professional Practices",
         ],
+        isExpanded: true,
       },
     ],
     isCurrentEmployer: true,
