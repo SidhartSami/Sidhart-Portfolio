@@ -13,6 +13,12 @@ export const SOCIAL = {
     href: "https://www.linkedin.com/in/sidhart-sami/",
     sameAs: true,
   },
+  scholar: {
+    title: "Google Scholar",
+    handle: "Sidhart Sami",
+    href: "https://scholar.google.com/citations?hl=en&user=YC6W2KEAAAAJ",
+    sameAs: true,
+  },
   devto: {
     title: "Dev.to",
     handle: "sidhart_samir",
