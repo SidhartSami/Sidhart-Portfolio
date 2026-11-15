@@ -2,6 +2,7 @@ export type ResearchPaper = {
   id: string
   title: string
   badge?: string
+  referenceLink?: string
   venue?: string
   supervisors?: string[]
   collaborators?: string[]

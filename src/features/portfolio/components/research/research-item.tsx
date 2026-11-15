@@ -1,4 +1,4 @@
-import { FlaskConicalIcon } from "lucide-react"
+import { FlaskConicalIcon, Paperclip } from "lucide-react"
 
 import { Tag } from "@/components/ui/tag"
 import {
@@ -9,6 +9,11 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/base/ui/collapsible"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/base/ui/tooltip"
 import { Prose } from "@/components/base/ui/typography"
 import { Markdown } from "@/components/markdown"
 
@@ -54,6 +59,27 @@ export function ResearchItem({
                 </p>
               )}
             </div>
+
+            {paper.referenceLink && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+                      href={paper.referenceLink}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Open reference attachment"
+                    >
+                      <Paperclip />
+                    </a>
+                  }
+                />
+                <TooltipContent>
+                  <p>Open reference attachment</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
 
             <div className="shrink-0 text-muted-foreground [&_svg]:size-4">
               <CollapsibleChevronsUpDownIcon duration={0.15} />
