@@ -7,10 +7,10 @@ export const USER: User = {
   username: "SidhartSami",
   gender: "male",
   pronouns: "he/him",
-  bio: "Building with AI & code. I prefer shipping over planning.",
+  bio: "AI researcher & engineer. Open to AI Engineer roles.",
   flipSentences: [
-    "Building with AI & code.",
-    "AI Engineer & Full Stack Developer.",
+    "AI researcher in medical imaging & agentic systems.",
+    "Open to AI Engineer roles.",
     "CS student at FAST-NUCES Karachi.",
     "1st Place Winner — Google AI Seekho 2026.",
     "I prefer shipping over planning.",
@@ -19,7 +19,7 @@ export const USER: User = {
   phoneNumberB64: "KzkyIDMzMCAyMzkwMzMw", // +92 330 2390330
   emailB64: "c2lkaGFydC5zYW1pci5wdW5qYWJpQGdtYWlsLmNvbQ==", // base64 encoded sidhart.samir.punjabi@gmail.com
   website: "https://sidhartsami.dev",
-  jobTitle: "AI Engineer & Full Stack Developer",
+  jobTitle: "AI Researcher & AI Engineer",
   jobs: [
     {
       title: "Pursuing Bachelors",
