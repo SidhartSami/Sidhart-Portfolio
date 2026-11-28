@@ -94,7 +94,7 @@ export function AwardItem({
                       className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
                       href={award.referenceLink}
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                       aria-label="Open reference attachment"
                     >
                       <Paperclip />

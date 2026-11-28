@@ -48,6 +48,7 @@ export const personJsonLd: Person = {
     url: "https://khi.nu.edu.pk",
   },
   award: [
+    "Runner-Up — AI Hackathon at ACM Coder's Cup '26",
     "1st Place Winner — Google AI Seekho 2026 Hackathon",
     "Dean's Honor List — Fall 2026",
     "Bronze Medal — 10th Design, Manufacturing, and Application Award 2022",

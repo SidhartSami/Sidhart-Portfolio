@@ -2,8 +2,7 @@ import type { Testimonial } from "../types/testimonials"
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    authorAvatar:
-      "https://api.dicebear.com/7.x/initials/svg?seed=DrHamdaKhan&backgroundColor=18181b&textColor=fafafa",
+    authorAvatar: "/testimonials/hamda-khan.jpg",
     authorName: "Dr. Hamda Khan",
     authorTagline: "Associate Professor at FAST NUCES",
     url: "https://www.linkedin.com/in/sidhart-sami/",
@@ -13,8 +12,7 @@ export const TESTIMONIALS: Testimonial[] = [
     isVerified: true,
   },
   {
-    authorAvatar:
-      "https://api.dicebear.com/7.x/initials/svg?seed=RafiaZafar&backgroundColor=18181b&textColor=fafafa",
+    authorAvatar: "/testimonials/rafia-zafar.jpg",
     authorName: "Rafia Zafar",
     authorTagline: "ESL/EFL Instructor · IELTS Instructor · CEFR C2",
     url: "https://www.linkedin.com/in/sidhart-sami/",
@@ -24,8 +22,7 @@ export const TESTIMONIALS: Testimonial[] = [
     isVerified: true,
   },
   {
-    authorAvatar:
-      "https://api.dicebear.com/7.x/initials/svg?seed=LubnaAmir&backgroundColor=18181b&textColor=fafafa",
+    authorAvatar: "/testimonials/lubna-amir.jpg",
     authorName: "Lubna Amir",
     authorTagline:
       "English Lecturer at FAST-NUCES | Content Writer | MS Scholar",
@@ -36,8 +33,7 @@ export const TESTIMONIALS: Testimonial[] = [
     isVerified: true,
   },
   {
-    authorAvatar:
-      "https://api.dicebear.com/7.x/initials/svg?seed=MuhammadAjmalKhan&backgroundColor=18181b&textColor=fafafa",
+    authorAvatar: "/testimonials/muhammad-ajmal-khan.jpg",
     authorName: "Muhammad Ajmal Khan",
     authorTagline:
       "Faculty Lecturer at FAST-NUCES, Islamabad Campus | Historian and Researcher",

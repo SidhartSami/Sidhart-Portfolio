@@ -1,7 +1,13 @@
 import Image from "next/image"
 import { addQueryParams } from "@/utils/url"
+import { Paperclip } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/base/ui/tooltip"
 
 import type { Experience } from "../../types/experiences"
 import { ExperiencePositionItem } from "./experience-position-item"
@@ -33,20 +39,46 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 pr-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h3 className="text-xl/6 font-medium">
-            {experience.companyWebsite ? (
-              <a
-                className="link"
-                href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
-                target="_blank"
-                rel="noopener"
-              >
-                {experience.companyName}
-              </a>
-            ) : (
-              experience.companyName
+          <div className="flex items-center gap-2">
+            <h3 className="text-xl/6 font-medium">
+              {experience.companyWebsite ? (
+                <a
+                  className="link"
+                  href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {experience.companyName}
+                </a>
+              ) : (
+                experience.companyName
+              )}
+            </h3>
+
+            {experience.companyWebsite && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+                      href={addQueryParams(
+                        experience.companyWebsite,
+                        UTM_PARAMS
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${experience.companyName} link`}
+                    >
+                      <Paperclip />
+                    </a>
+                  }
+                />
+                <TooltipContent>
+                  <p>Open link</p>
+                </TooltipContent>
+              </Tooltip>
             )}
-          </h3>
+          </div>
 
           {experience.location && experience.locationType && (
             <dl className="flex min-w-0 items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">

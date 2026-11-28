@@ -24,20 +24,15 @@ export const EXPERIENCES: Experience[] = [
         },
         employmentType: "Part-time",
         icon: <GraduationCapIcon />,
-        description: `Teaching assistant across six courses, supporting instructors with tutorials, grading, and project reviews.
+        description: `Serving as a **Student Teaching Assistant** across six core Computer Science courses, supporting faculty with tutorials, lab evaluations, assignment and exam grading, and term project & SRS reviews.
 
-- **Design & Analysis of Algorithms** (Fall 2026) — *Instructor: Sir Kamran Ali*
-  - Mentor students in complexity analysis, divide-and-conquer, greedy techniques, dynamic programming, and graph algorithms; run tutorials and evaluate assignments.
-- **Software Engineering** (Fall 2026) — *Instructor: Ms. Muntaha*
-  - Guide student teams through Agile/Scrum sprints, requirements engineering, design patterns, and UML; review SRS documents and sprint deliverables.
-- **Data Structures** (Fall 2025) — *Instructor: Sir Basit Ali*
-  - Supported students implementing trees, heaps, hash tables, and graphs in C++; graded assignments and reviewed final term projects.
-- **Discrete Structures** (Fall 2025) — *Instructor: Dr. Nouman Durrani*
-  - Assisted with logic, set theory, combinatorics, proof methods, and recurrence relations; graded problem sets with detailed feedback.
-- **Digital Logic Design** (Spring 2025) — *Instructor: Ms. Rabia Tabassum*
-  - Evaluated lab quizzes and circuit assignments; ran tutorials on Boolean algebra, Karnaugh maps, and combinational and sequential circuits.
-- **Computing Ethics & Professional Practices** (Spring 2025) — *Instructor: Ms. Wajeeha Raheeq*
-  - Facilitated discussions on ethics, intellectual property, and data privacy; evaluated written case studies.`,
+**Courses Assisted:**
+- **Design & Analysis of Algorithms** — Fall '26 *(Sir Kamran Ali)*
+- **Software Engineering** — Fall '26 *(Ms. Muntaha)*
+- **Data Structures** — Fall '25 *(Sir Basit Ali)*
+- **Discrete Structures** — Fall '25 *(Dr. Nouman Durrani)*
+- **Digital Logic Design** — Spring '25 *(Ms. Rabia Tabassum)*
+- **Computing Ethics & Professional Practices** — Spring '25 *(Ms. Wajeeha Raheeq)*`,
         skills: [
           "Algorithms",
           "Dynamic Programming",
@@ -63,6 +58,7 @@ export const VOLUNTEERING: Experience[] = [
     id: "mission-meow",
     companyName: "Mission Meow",
     companyIcon: <LightbulbIcon strokeWidth={1.8} />,
+    companyWebsite: "https://www.instagram.com/mission_meoww/",
     location: "Karachi, Pakistan",
     locationType: "Hybrid",
     positions: [

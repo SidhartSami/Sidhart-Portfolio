@@ -44,6 +44,7 @@
 
 ## Honors & Awards
 
+- Runner-Up — AI Hackathon at ACM Coder's Cup '26, FAST NUCES Karachi (Award of Merit)
 - 1st Place Winner — Google AI Seekho 2026 Hackathon (PKR 50,000)
 - Dean's Honor List — FAST-NUCES (Fall 2026, GPA: 3.63)
 - Bronze Medal — 10th Design, Manufacturing, and Application Award 2022

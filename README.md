@@ -8,6 +8,7 @@ Live Portfolio: [sidhartsami.dev](https://sidhartsami.dev)
 
 ## Featured Highlight
 
+- **Runner-Up** at **ACM Coder's Cup '26 AI Hackathon** (FAST NUCES Karachi, Award of Merit)
 - **1st Place Winner** at **Google AI Seekho 2026 Hackathon** (out of 1,200+ applicants)
 - Project: **LumenPath** — Zero-hardware web-based indoor AR navigation system ([GitHub Repository](https://github.com/SidhartSami/lumenpath-indoor-ar-nav))
 
