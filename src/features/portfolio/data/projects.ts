@@ -27,28 +27,6 @@ export const PROJECTS: Project[] = [
     isExpanded: true,
   },
   {
-    id: "walkover",
-    title: "WalkOver",
-    logo: "/walkover.png",
-    tagline:
-      "Social fitness app where walking becomes territory — live on Google Play Store",
-    period: {
-      start: "2025",
-      end: "2025",
-    },
-    link: "https://github.com/SidhartSami/WalkOver",
-    skills: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Firebase",
-      "OSMDroid",
-      "GPS",
-      "Computational Geometry",
-    ],
-    description:
-      "Social fitness app where walking becomes territory. Each session captures GPS coordinates in real-time as GeoPoints in Firestore. On session end, those points form a claimed polygon — solving ownership conflicts when two users' polygons overlap using computational geometry on a NoSQL database with no native spatial query support. MVVM architecture; OSMDroid renders routes and territory polygons; foreground services handle reliable background GPS and step counting. Published on Google Play Store.",
-  },
-  {
     id: "burst",
     title: "Burst",
     logo: "/burst.png",

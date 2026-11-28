@@ -26,7 +26,6 @@ Live Portfolio: [sidhartsami.dev](https://sidhartsami.dev)
 ## Key Projects
 
 - **[LumenPath](https://github.com/SidhartSami/lumenpath-indoor-ar-nav)** — *1st Place Google AI Seekho '26*. Indoor AR navigation for spaces GPS can't reach.
-- **[WalkOver](https://github.com/SidhartSami/WalkOver)** — Social fitness app live on Google Play Store (Kotlin, Firebase, OSMDroid).
 - **[SecureNet](https://github.com/SidhartSami/SecureNet)** — Real-time network intrusion detection system with 95% accuracy (PyShark, Random Forest, FastAPI).
 - **[Agentic Data Scientist](https://github.com/SidhartSami/agentic-data-scientist)** — Autonomous AI agent producing end-to-end DS pipelines (LangChain, MCP, Streamlit).
 - **[HiringAutomation](https://github.com/SidhartSami/HiringAutomation)** — Autonomous agentic hiring pipeline (n8n, Groq LLM, Google Calendar API).

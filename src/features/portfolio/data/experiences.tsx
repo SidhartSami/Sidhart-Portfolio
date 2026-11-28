@@ -32,7 +32,7 @@ export const EXPERIENCES: Experience[] = [
 - **Data Structures** — Fall '25 *(Sir Basit Ali)*
 - **Discrete Structures** — Fall '25 *(Dr. Nouman Durrani)*
 - **Digital Logic Design** — Spring '25 *(Ms. Rabia Tabassum)*
-- **Computing Ethics & Professional Practices** — Spring '25 *(Ms. Wajeeha Raheeq)*`,
+- **Ethics** — Spring '25 *(Ms. Wajeeha Raheeq)*`,
         skills: [
           "Algorithms",
           "Dynamic Programming",
@@ -44,7 +44,7 @@ export const EXPERIENCES: Experience[] = [
           "Agile Methodologies",
           "UML",
           "Digital Logic Design",
-          "Computing Ethics",
+          "Ethics",
         ],
         isExpanded: true,
       },

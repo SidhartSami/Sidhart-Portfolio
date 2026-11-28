@@ -25,7 +25,6 @@
 ## Featured Projects
 
 - [LumenPath](https://github.com/SidhartSami/lumenpath-indoor-ar-nav): 1st Place Winner — Google AI Seekho 2026 Hackathon. Hardware-free indoor AR navigation built with Next.js 16, React 19, TypeScript, Zustand, Supabase, and native browser motion/orientation APIs.
-- [WalkOver](https://github.com/SidhartSami/WalkOver): Social fitness app live on Google Play Store. Features real-time GPS territory claiming with computational geometry on Firestore NoSQL. Built with Kotlin and Jetpack Compose.
 - [Burst](https://github.com/SidhartSami/Burst): Multi-interface bandwidth bonding download manager maximizing network throughput via concurrent chunk streaming. Built with Python and FastAPI.
 
 ## Research Underway
@@ -38,7 +37,7 @@
 - **FAST-NUCES Student Teaching Assistant (STA)**:
   - *Fall 2026*: Design & Analysis of Algorithms (Sir Kamran Ali) & Software Engineering (Ms. Muntaha)
   - *Fall 2025*: Data Structures (Sir Basit Ali) & Discrete Structures (Dr. Nouman Durrani)
-  - *Spring 2025*: Digital Logic Design (Ms. Rabia Tabassum) & Computing Ethics (Ms. Wajeeha Raheeq)
+  - *Spring 2025*: Digital Logic Design (Ms. Rabia Tabassum) & Ethics (Ms. Wajeeha Raheeq)
 - **Mission Meow**: Co-Founder of community stray animal welfare initiative in Karachi.
 - **ML Toppers**: Co-Founder & Mentor, taught Python and Scikit-learn to undergraduate peers.
 
