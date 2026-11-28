@@ -13,9 +13,7 @@ import {
   FlaskConicalIcon,
   GraduationCapIcon,
   HeartHandshakeIcon,
-  HomeIcon,
   LayersIcon,
-  LineChartIcon,
   MonitorIcon,
   MoonStarIcon,
   QuoteIcon,
@@ -38,6 +36,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
+import { AWARDS } from "@/features/portfolio/data/awards"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { RESEARCH_PAPERS } from "@/features/portfolio/data/research"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
@@ -58,16 +57,6 @@ type CommandLinkItem = {
   keywords?: string[]
   openInNewTab?: boolean
 }
-
-const MENU_LINKS: CommandLinkItem[] = [
-  {
-    title: "Home",
-    href: "/",
-    kind: "page",
-    icon: <HomeIcon />,
-    shortcut: "GH",
-  },
-]
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
   {
@@ -162,16 +151,10 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
       "certifications",
       "certificates",
       "google",
+      "ibm",
       "coursera",
       "credentials",
     ],
-  },
-  {
-    title: "Insights",
-    href: "/#insights",
-    kind: "page",
-    icon: <LineChartIcon />,
-    keywords: ["insights", "stats", "metrics", "analytics"],
   },
 ]
 
@@ -203,6 +186,15 @@ const RESEARCH_LINK_ITEMS: CommandLinkItem[] = RESEARCH_PAPERS.map((paper) => ({
     "deep learning",
     "medical imaging",
   ].filter(Boolean),
+}))
+
+const AWARD_LINK_ITEMS: CommandLinkItem[] = AWARDS.map((award) => ({
+  title: `${award.title} — ${award.prize}`,
+  href: award.referenceLink ?? "/#awards",
+  kind: award.referenceLink ? "link" : "page",
+  icon: <CrownIcon />,
+  keywords: [award.title, award.prize, award.grade, "award", "hackathon"],
+  openInNewTab: Boolean(award.referenceLink),
 }))
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
@@ -336,13 +328,6 @@ export function CommandMenu({
             <CommandEmpty>No results found.</CommandEmpty>
 
             <CommandLinkGroup
-              heading="Menu"
-              links={MENU_LINKS}
-              onLinkHighlight={handleLinkHighlight}
-              onLinkSelect={handleOpenLink}
-            />
-
-            <CommandLinkGroup
               heading="Portfolio"
               links={PORTFOLIO_LINKS}
               onLinkHighlight={handleLinkHighlight}
@@ -359,6 +344,13 @@ export function CommandMenu({
             <CommandLinkGroup
               heading="Research"
               links={RESEARCH_LINK_ITEMS}
+              onLinkHighlight={handleLinkHighlight}
+              onLinkSelect={handleOpenLink}
+            />
+
+            <CommandLinkGroup
+              heading="Awards"
+              links={AWARD_LINK_ITEMS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
