@@ -7,7 +7,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuerIconName: "google",
     issueDate: "2025-08-01",
     credentialID: "M5XKLQ0U50SU",
-    credentialURL: "https://coursera.org/verify/professional-cert/M5XKLQ0U50SU",
+    credentialURL:
+      "https://www.coursera.org/account/accomplishments/specialization/M5XKLQ0U50SU",
     courses: [
       "Foundations of Data Science",
       "Get Started with Python",
@@ -25,7 +26,8 @@ export const CERTIFICATIONS: Certification[] = [
     issuerIconName: "coursera",
     issueDate: "2025-07-01",
     credentialID: "DB7C5KNRFK35",
-    credentialURL: "https://coursera.org/verify/professional-cert/DB7C5KNRFK35",
+    credentialURL:
+      "https://www.coursera.org/account/accomplishments/specialization/DB7C5KNRFK35",
     courses: [
       "What is Data Science?",
       "Tools for Data Science",

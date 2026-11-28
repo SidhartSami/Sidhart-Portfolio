@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { format } from "date-fns"
-import { ArrowUpRightIcon, CircleCheckBigIcon } from "lucide-react"
+import { CircleCheckBigIcon, Paperclip } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -12,6 +12,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/base/ui/collapsible"
 import { Separator } from "@/components/base/ui/separator"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/base/ui/tooltip"
 import { Prose } from "@/components/base/ui/typography"
 import {
   AccentureIcon,
@@ -158,15 +163,24 @@ export function CertificationItem({
 
         <div className="absolute top-4 right-2 flex items-center gap-1.5">
           {certification.credentialURL && (
-            <a
-              href={certification.credentialURL}
-              target="_blank"
-              rel="noopener"
-              className="relative z-10 text-muted-foreground hover:text-foreground"
-              aria-label="Verify Certificate"
-            >
-              <ArrowUpRightIcon className="size-4" />
-            </a>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <a
+                    href={certification.credentialURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative z-10 flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+                    aria-label="Verify Certificate"
+                  >
+                    <Paperclip />
+                  </a>
+                }
+              />
+              <TooltipContent>
+                <p>Verify Certificate</p>
+              </TooltipContent>
+            </Tooltip>
           )}
         </div>
       </Collapsible>
