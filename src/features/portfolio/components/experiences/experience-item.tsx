@@ -38,47 +38,21 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
           )}
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 pr-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <div className="flex items-center gap-2">
-            <h3 className="text-xl/6 font-medium">
-              {experience.companyWebsite ? (
-                <a
-                  className="link"
-                  href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {experience.companyName}
-                </a>
-              ) : (
-                experience.companyName
-              )}
-            </h3>
-
-            {experience.companyWebsite && (
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <a
-                      className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
-                      href={addQueryParams(
-                        experience.companyWebsite,
-                        UTM_PARAMS
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${experience.companyName} link`}
-                    >
-                      <Paperclip />
-                    </a>
-                  }
-                />
-                <TooltipContent>
-                  <p>Open link</p>
-                </TooltipContent>
-              </Tooltip>
+        <div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 className="text-xl/6 font-medium">
+            {experience.companyWebsite ? (
+              <a
+                className="link"
+                href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {experience.companyName}
+              </a>
+            ) : (
+              experience.companyName
             )}
-          </div>
+          </h3>
 
           {experience.location && experience.locationType && (
             <dl className="flex min-w-0 items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">
@@ -103,6 +77,27 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
             </dl>
           )}
         </div>
+
+        {experience.companyWebsite && (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <a
+                  className="relative mr-1 flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+                  href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${experience.companyName} link`}
+                >
+                  <Paperclip />
+                </a>
+              }
+            />
+            <TooltipContent>
+              <p>Open link</p>
+            </TooltipContent>
+          </Tooltip>
+        )}
       </div>
 
       <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
