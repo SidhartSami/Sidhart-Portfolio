@@ -66,7 +66,7 @@ export function CertificationItem({
             "data-disabled:before:content-none"
           )}
         >
-          <div className="relative z-1 mb-1 flex items-start gap-3 text-base">
+          <div className="relative z-1 mb-1 flex items-start gap-2 pr-2 text-base">
             {certification.issuerLogoURL ? (
               <Image
                 src={certification.issuerLogoURL}
@@ -74,14 +74,14 @@ export function CertificationItem({
                 width={32}
                 height={32}
                 quality={100}
-                className="flex size-6 shrink-0 rounded-md border border-muted-foreground/15 select-none dark:grayscale"
+                className="mr-1 flex size-6 shrink-0 rounded-md border border-muted-foreground/15 select-none dark:grayscale"
                 unoptimized
                 aria-hidden
               />
             ) : (
               <div
                 className={cn(
-                  "flex size-6 shrink-0 items-center justify-center rounded-md select-none",
+                  "mr-1 flex size-6 shrink-0 items-center justify-center rounded-md select-none",
                   "bg-muted text-muted-foreground",
                   "border border-muted-foreground/15 ring-1 ring-line ring-offset-1 ring-offset-background",
                   "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
@@ -93,11 +93,32 @@ export function CertificationItem({
               </div>
             )}
 
-            <h3 className="flex-1 pr-8 font-medium text-balance">
+            <h3 className="flex-1 font-medium text-balance">
               {certification.title}
             </h3>
 
-            <div className="mr-6 shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
+            {certification.credentialURL && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={certification.credentialURL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative z-10 flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+                      aria-label="Verify Certificate"
+                    >
+                      <Paperclip />
+                    </a>
+                  }
+                />
+                <TooltipContent>
+                  <p>Verify Certificate</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
               <CollapsibleChevronsUpDownIcon duration={0.15} />
             </div>
           </div>
@@ -160,29 +181,6 @@ export function CertificationItem({
             </Prose>
           )}
         </CollapsibleContent>
-
-        <div className="absolute top-4 right-2 flex items-center gap-1.5">
-          {certification.credentialURL && (
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <a
-                    href={certification.credentialURL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative z-10 flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
-                    aria-label="Verify Certificate"
-                  >
-                    <Paperclip />
-                  </a>
-                }
-              />
-              <TooltipContent>
-                <p>Verify Certificate</p>
-              </TooltipContent>
-            </Tooltip>
-          )}
-        </div>
       </Collapsible>
     </div>
   )

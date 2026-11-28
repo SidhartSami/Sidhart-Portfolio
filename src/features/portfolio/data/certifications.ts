@@ -42,12 +42,4 @@ export const CERTIFICATIONS: Certification[] = [
       "Generative AI: Elevate Your Data Science Career",
     ],
   },
-  {
-    title: "Introduction to Career Skills in Data Analytics",
-    issuer: "LinkedIn Learning",
-    issuerIconName: "microsoft",
-    issueDate: "2024-08-01",
-    credentialID: "",
-    credentialURL: "",
-  },
 ]
