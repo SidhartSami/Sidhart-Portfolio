@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { formatDuration } from "@/utils/format"
 import { format } from "date-fns"
 
@@ -16,8 +17,9 @@ import { getInsights } from "@/features/portfolio/data/insights"
 
 const ID = "insights"
 
-export async function Insights() {
+export async function Insights({ locale }: { locale: Locale }) {
   const data = await getInsights()
+  const t = getDictionary(locale)
 
   if (data === null) {
     return null
@@ -27,7 +29,7 @@ export async function Insights() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Insights</a>
+          <a href={`#${ID}`}>{t.sections.insights}</a>
           <PanelTitleSup>
             ({format(new Date(data.startDate), "dd.MM")} –{" "}
             {format(new Date(data.endDate), "dd.MM")})
@@ -45,28 +47,28 @@ export async function Insights() {
 
         <dl className="grid grid-cols-2 md:grid-cols-4">
           <Metric>
-            <MetricLabel>Unique visitors</MetricLabel>
+            <MetricLabel>{t.insights.uniqueVisitors}</MetricLabel>
             <MetricValue>
               {data.summary.unique_visitors.toLocaleString()}
             </MetricValue>
           </Metric>
 
           <Metric>
-            <MetricLabel>Sessions</MetricLabel>
+            <MetricLabel>{t.insights.sessions}</MetricLabel>
             <MetricValue>
               {data.summary.total_sessions.toLocaleString()}
             </MetricValue>
           </Metric>
 
           <Metric>
-            <MetricLabel>Views</MetricLabel>
+            <MetricLabel>{t.insights.views}</MetricLabel>
             <MetricValue>
               {data.summary.total_screen_views.toLocaleString()}
             </MetricValue>
           </Metric>
 
           <Metric>
-            <MetricLabel>Session duration</MetricLabel>
+            <MetricLabel>{t.insights.sessionDuration}</MetricLabel>
             <MetricValue>
               {formatDuration(data.summary.avg_session_duration)}
             </MetricValue>
@@ -98,14 +100,14 @@ export async function Insights() {
             />
             <ChartTooltip
               rowLabels={{
-                total_sessions: "Sessions",
-                unique_visitors: "Unique Visitors",
+                total_sessions: t.insights.sessions,
+                unique_visitors: t.insights.uniqueVisitorsChart,
               }}
             />
           </LineChart>
         ) : (
           <div className="grid aspect-2/1 w-full place-content-center sm:aspect-3/1">
-            <p className="text-muted-foreground">No insights available.</p>
+            <p className="text-muted-foreground">{t.insights.empty}</p>
           </div>
         )}
 

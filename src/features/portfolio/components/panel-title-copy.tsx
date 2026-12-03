@@ -1,5 +1,6 @@
 "use client"
 
+import { useDictionary } from "@/i18n/use-locale"
 import { LinkIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -13,6 +14,8 @@ export function PanelTitleCopy({
 }: Omit<React.ComponentProps<typeof CopyButton>, "id" | "text"> & {
   id: string
 }) {
+  const t = useDictionary()
+
   return (
     <CopyButton
       className={cn(
@@ -22,7 +25,7 @@ export function PanelTitleCopy({
       variant="ghost"
       text={() => createHeadingUrl(id || "")}
       idleIcon={<LinkIcon />}
-      aria-label="Copy link to section"
+      aria-label={t.common.copyLinkToSection}
       {...props}
     />
   )

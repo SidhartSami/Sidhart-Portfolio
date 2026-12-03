@@ -1,6 +1,7 @@
 "use client"
 
 import { useId } from "react"
+import { useDictionary } from "@/i18n/use-locale"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodePhoneNumber, formatPhoneNumber } from "@/utils/string"
 import { useTiks } from "@rexa-developer/tiks/react"
@@ -31,6 +32,7 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
   const phoneNumberFormatted = formatPhoneNumber(phoneNumberDecoded)
 
   const { success } = useTiks()
+  const t = useDictionary()
 
   useHotkeys("shift+p", () => {
     copyToClipboardWithEvent(phoneNumberDecoded, {
@@ -41,7 +43,7 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
       },
     })
     success()
-    toast.success("Phone number copied")
+    toast.success(t.overview.phoneCopied)
   })
 
   return (

@@ -11,13 +11,13 @@ const fontSerif = IBM_Plex_Serif({
   weight: ["400"],
   display: "swap",
   fallback: ["serif"],
-  variable: "--font-serif",
+  variable: "--font-ibm-plex-serif",
 })
 
 const fontHandwritten = Caveat({
   weight: ["400", "500"],
   display: "swap",
-  variable: "--font-handwritten",
+  variable: "--font-caveat",
 })
 
 // const fontPixel = localFont({
@@ -48,5 +48,7 @@ export const fontVariables = cn(
   fontSerif.variable,
   fontHandwritten.variable,
   "[--font-sans:var(--font-geist-sans)]",
-  "[--font-mono:var(--font-geist-mono)]"
+  "[--font-mono:var(--font-geist-mono)]",
+  "[--font-serif:var(--font-ibm-plex-serif)]",
+  "[--font-handwritten:var(--font-caveat)]"
 )

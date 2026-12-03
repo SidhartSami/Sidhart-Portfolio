@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { GraduationCapIcon, InfinityIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -15,7 +16,14 @@ import { Prose } from "@/components/base/ui/typography"
 import { Markdown } from "@/components/markdown"
 import type { Education } from "@/features/portfolio/types/education"
 
-export function EducationItem({ item }: { item: Education }) {
+export function EducationItem({
+  item,
+  locale,
+}: {
+  item: Education
+  locale: Locale
+}) {
+  const t = getDictionary(locale)
   const { start, end } = item.period
   const isOngoing = !end
 
@@ -58,14 +66,14 @@ export function EducationItem({ item }: { item: Education }) {
 
           <dl className="flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground">
             <div>
-              <dt className="sr-only">Employment period</dt>
+              <dt className="sr-only">{t.education.period}</dt>
               <dd className="flex items-center gap-0.5 tabular-nums">
                 <span>{start}</span>
                 <span className="font-mono">—</span>
                 {isOngoing ? (
                   <InfinityIcon
                     className="size-4.5 translate-y-[0.5px]"
-                    aria-label="Present"
+                    aria-label={t.common.present}
                     strokeWidth={1.5}
                   />
                 ) : (
@@ -83,7 +91,7 @@ export function EducationItem({ item }: { item: Education }) {
                 />
 
                 <div>
-                  <dt className="sr-only">Degree</dt>
+                  <dt className="sr-only">{t.education.degree}</dt>
                   <dd>{item.degree}</dd>
                 </div>
               </>
@@ -98,7 +106,7 @@ export function EducationItem({ item }: { item: Education }) {
                 />
 
                 <div>
-                  <dt className="sr-only">Field of study</dt>
+                  <dt className="sr-only">{t.education.fieldOfStudy}</dt>
                   <dd>{item.fieldOfStudy}</dd>
                 </div>
               </>

@@ -4,6 +4,8 @@ import { useCallback, useState } from "react"
 import type { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { localizeHref } from "@/i18n"
+import { useDictionary, useLocale } from "@/i18n/use-locale"
 
 import type { NavItem } from "@/types/nav"
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -21,6 +23,8 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
   const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
 
   const pathname = usePathname()
+  const locale = useLocale()
+  const t = useDictionary()
 
   const handleOpenChange = useCallback((open: boolean) => {
     haptic()
@@ -43,11 +47,15 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
         finalFocus={false}
       >
         <div className="flex flex-col">
-          {items.map((link) => {
+          {items.map((item) => {
+            const link = {
+              href: localizeHref(item.href, locale) as Route,
+              title: item.href === "/" ? t.header.home : item.title,
+            }
             const isActive =
               pathname === link.href ||
-              (link.href === "/" // Home page
-                ? ["/", "/index"].includes(pathname || "")
+              (item.href === "/" // Home page
+                ? ["/", "/index", "/zh"].includes(pathname || "")
                 : pathname?.startsWith(link.href))
 
             return (
@@ -73,12 +81,14 @@ export default NavMobile
 function NavMobileTrigger(
   props: Omit<React.ComponentProps<typeof Button>, "children">
 ) {
+  const t = useDictionary()
+
   return (
     <Button
       className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent"
       variant="ghost"
       size="icon-sm"
-      aria-label="Toggle Menu"
+      aria-label={t.common.toggleMenu}
       {...props}
     >
       <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-aria-expanded:translate-y-0.75 group-aria-expanded:rotate-45" />

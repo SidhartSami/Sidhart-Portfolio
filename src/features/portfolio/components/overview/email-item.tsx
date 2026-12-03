@@ -1,6 +1,7 @@
 "use client"
 
 import { useId } from "react"
+import { useDictionary } from "@/i18n/use-locale"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodeEmail } from "@/utils/string"
 import { useTiks } from "@rexa-developer/tiks/react"
@@ -30,6 +31,7 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
   const emailDecoded = decodeEmail(emailB64)
 
   const { success } = useTiks()
+  const t = useDictionary()
 
   useHotkeys("shift+e", () => {
     copyToClipboardWithEvent(emailDecoded, {
@@ -40,7 +42,7 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
       },
     })
     success()
-    toast.success("Email copied")
+    toast.success(t.overview.emailCopied)
   })
 
   return (

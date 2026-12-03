@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { format } from "date-fns"
 import { Crown, Paperclip } from "lucide-react"
 
@@ -23,10 +24,13 @@ import type { Award } from "@/features/portfolio/types/awards"
 export function AwardItem({
   className,
   award,
+  locale,
 }: {
   className?: string
   award: Award
+  locale: Locale
 }) {
+  const t = getDictionary(locale)
   const canExpand = !!award.description
 
   return (
@@ -54,7 +58,7 @@ export function AwardItem({
 
               <dl className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                 <div>
-                  <dt className="sr-only">Prize</dt>
+                  <dt className="sr-only">{t.awards.prize}</dt>
                   <dd>{award.prize}</dd>
                 </div>
 
@@ -65,7 +69,7 @@ export function AwardItem({
                 />
 
                 <div>
-                  <dt className="sr-only">Awarded in</dt>
+                  <dt className="sr-only">{t.awards.awardedIn}</dt>
                   <dd>
                     <time dateTime={new Date(award.date).toISOString()}>
                       {format(new Date(award.date), "MM.yyyy")}
@@ -80,7 +84,7 @@ export function AwardItem({
                 />
 
                 <div>
-                  <dt className="sr-only">Received in Grade</dt>
+                  <dt className="sr-only">{t.awards.receivedIn}</dt>
                   <dd>{award.grade}</dd>
                 </div>
               </dl>
@@ -95,14 +99,14 @@ export function AwardItem({
                       href={award.referenceLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Open reference attachment"
+                      aria-label={t.common.openReferenceAttachment}
                     >
                       <Paperclip />
                     </a>
                   }
                 />
                 <TooltipContent>
-                  <p>Open reference attachment</p>
+                  <p>{t.common.openReferenceAttachment}</p>
                 </TooltipContent>
               </Tooltip>
             )}

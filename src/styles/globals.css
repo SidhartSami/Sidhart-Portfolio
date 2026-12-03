@@ -475,6 +475,30 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Latin fonts first so English words, numbers and code keep the site's
+     look; the CJK families only fill in Chinese glyphs. Kaiti stands in for
+     Caveat because its brush strokes read as handwriting. */
+  :lang(zh) {
+    --font-sans:
+      var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+    --font-mono:
+      var(--font-geist-mono), "PingFang SC", "Microsoft YaHei",
+      "Noto Sans SC", monospace;
+    --font-serif:
+      var(--font-ibm-plex-serif), "Songti SC", "STSong", "Noto Serif SC",
+      "SimSun", serif;
+    --font-handwritten:
+      var(--font-caveat), "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC",
+      cursive;
+    font-family: var(--font-sans);
+  }
+
+  /* CJK has no italics; synthesized slant makes Chinese hard to read. */
+  :lang(zh) :is(em, i) {
+    font-style: normal;
+  }
+
   /* Custom scrollbar styling. Thanks @shadcn-ui */
   ::-webkit-scrollbar {
     width: 5px;

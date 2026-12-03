@@ -15,6 +15,7 @@ type JobItemProps = {
   company: string
   website: string
   experienceId?: string
+  atLabel?: string
 }
 
 export function JobItem({
@@ -22,13 +23,14 @@ export function JobItem({
   company,
   website,
   experienceId,
+  atLabel = "at",
 }: JobItemProps) {
   return (
     <IntroItem className="sm:col-span-2">
       <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
 
       <IntroItemContent>
-        {title} <span aria-label="at">@</span>
+        {title} <span aria-label={atLabel}>@</span>
         <IntroItemLink
           className="ml-0.5 font-medium"
           {...(experienceId

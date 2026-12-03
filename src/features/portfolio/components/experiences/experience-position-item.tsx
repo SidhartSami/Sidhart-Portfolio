@@ -1,3 +1,4 @@
+import { getDictionary, type Dictionary, type Locale } from "@/i18n"
 import { differenceInMonths, parse } from "date-fns"
 import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react"
 
@@ -18,12 +19,15 @@ import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
   position,
+  locale,
 }: {
   position: ExperiencePosition
+  locale: Locale
 }) {
+  const t = getDictionary(locale)
   const { start, end } = position.employmentPeriod
   const isOngoing = !end
-  const duration = formatDuration(start, end)
+  const duration = formatDuration(start, end, t.experience)
 
   return (
     <Collapsible
@@ -66,7 +70,7 @@ export function ExperiencePositionItem({
           {position.employmentType && (
             <>
               <div>
-                <dt className="sr-only">Employment Type</dt>
+                <dt className="sr-only">{t.experience.employmentType}</dt>
                 <dd>{position.employmentType}</dd>
               </div>
               <Separator
@@ -77,14 +81,14 @@ export function ExperiencePositionItem({
           )}
 
           <div>
-            <dt className="sr-only">Employment Period</dt>
+            <dt className="sr-only">{t.experience.employmentPeriod}</dt>
             <dd className="flex items-center gap-0.5 tabular-nums">
               <span>{start}</span>
               <span className="font-mono">—</span>
               {isOngoing ? (
                 <InfinityIcon
                   className="size-4.5 translate-y-[0.5px]"
-                  aria-label="Present"
+                  aria-label={t.common.present}
                   strokeWidth={1.5}
                 />
               ) : (
@@ -100,7 +104,7 @@ export function ExperiencePositionItem({
                 orientation="vertical"
               />
               <div>
-                <dt className="sr-only">Duration</dt>
+                <dt className="sr-only">{t.experience.duration}</dt>
                 <dd className="tabular-nums">{duration}</dd>
               </div>
             </>
@@ -129,7 +133,11 @@ export function ExperiencePositionItem({
   )
 }
 
-function formatDuration(start: string, end?: string): string {
+function formatDuration(
+  start: string,
+  end: string | undefined,
+  units: Pick<Dictionary["experience"], "years" | "months" | "yearsMonths">
+): string {
   const startHasMonth = start.includes(".")
   const endHasMonth = end ? end.includes(".") : true
 
@@ -139,7 +147,7 @@ function formatDuration(start: string, end?: string): string {
     if (years <= 0) {
       return ""
     }
-    return `${years}y`
+    return units.years(years)
   }
 
   const startDate = parsePeriodDate(start, "first")
@@ -152,15 +160,15 @@ function formatDuration(start: string, end?: string): string {
   }
 
   if (totalMonths < 12) {
-    return `${totalMonths}m`
+    return units.months(totalMonths)
   }
 
   const years = Math.floor(totalMonths / 12)
   const months = totalMonths % 12
   if (months === 0) {
-    return `${years}y`
+    return units.years(years)
   }
-  return `${years}y ${months}m`
+  return units.yearsMonths(years, months)
 }
 
 function parsePeriodDate(str: string, fallbackMonth: "first" | "last"): Date {

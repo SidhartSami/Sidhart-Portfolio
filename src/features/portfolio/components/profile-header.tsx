@@ -1,5 +1,7 @@
+import { getDictionary, type Locale } from "@/i18n"
+
 import { AvatarLights } from "@/features/portfolio/components/avatar-lights"
-import { USER } from "@/features/portfolio/data/user"
+import { getUser } from "@/features/portfolio/data/localized"
 
 import { AvatarLightsToggle } from "./avatar-lights-toggle"
 import { ChanhDaiMarkIsometric } from "./chanhdai-mark-isometric"
@@ -8,7 +10,10 @@ import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { PronounceMyName } from "./pronounce-my-name"
 import { VerifiedIcon } from "./verified-icon"
 
-export function ProfileHeader() {
+export function ProfileHeader({ locale }: { locale: Locale }) {
+  const USER = getUser(locale)
+  const t = getDictionary(locale).profile
+
   return (
     <div className="screen-line-bottom grid grid-cols-[auto_1fr] grid-rows-[1fr_auto] overflow-y-clip border-x border-line">
       <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:p-4">
@@ -22,9 +27,9 @@ export function ProfileHeader() {
         >
           <HandwrittenArrow className="-scale-y-100 -rotate-6" />
           <span className="ml-3 -rotate-6">
-            follows your cursor
+            {t.followsYourCursor}
             <span className="block" />
-            click for a sound
+            {t.clickForSound}
           </span>
         </HandwrittenNote>
 
@@ -60,7 +65,10 @@ export function ProfileHeader() {
             )}
           </div>
 
-          <FlipSentences className="h-12.5 border-t border-line py-1 pl-4 sm:h-9">
+          <FlipSentences
+            key={locale}
+            className="h-12.5 border-t border-line py-1 pl-4 sm:h-9"
+          >
             {USER.flipSentences}
           </FlipSentences>
         </div>

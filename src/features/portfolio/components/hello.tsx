@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n"
+
 import { Prose } from "@/components/base/ui/typography"
 import { Markdown } from "@/components/markdown"
 import { HelloTitle } from "@/features/portfolio/components/hello-title"
@@ -6,11 +8,11 @@ import {
   PanelContent,
   PanelHeader,
 } from "@/features/portfolio/components/panel"
-import { USER } from "@/features/portfolio/data/user"
+import { getUser } from "@/features/portfolio/data/localized"
 
 const ID = "hello"
 
-export function Hello() {
+export function Hello({ locale }: { locale: Locale }) {
   return (
     <Panel id={ID}>
       <PanelHeader>
@@ -19,7 +21,7 @@ export function Hello() {
 
       <PanelContent className="pt-5 pb-6">
         <Prose className="prose-p:mt-[0.5em] prose-p:mb-[0.5em] prose-p:first:mt-0 prose-p:last:mb-0">
-          <Markdown>{USER.about}</Markdown>
+          <Markdown>{getUser(locale).about}</Markdown>
         </Prose>
       </PanelContent>
     </Panel>

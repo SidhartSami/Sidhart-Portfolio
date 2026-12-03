@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     url: "/",
     type: "profile",
     locale: "en_US",
+    alternateLocale: ["zh_CN"],
     firstName: USER.firstName,
     lastName: USER.lastName,
     username: USER.username,
@@ -104,6 +105,15 @@ export default function RootLayout({
         <script src="/js/dark-mode-init.js" suppressHydrationWarning />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/js/avatar-lights-init.js" suppressHydrationWarning />
+        {/* Static pages share one root layout, so <html lang> is corrected
+            for /zh before first paint; LanguageToggle keeps it in sync on
+            client-side navigation. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/^\\/zh(\\/|$)/.test(location.pathname))document.documentElement.lang="zh-CN"`,
+          }}
+          suppressHydrationWarning
+        />
         <JsonLdScript data={getWebSiteJsonLd()} />
         {ADSENSE_CLIENT && (
           <Script

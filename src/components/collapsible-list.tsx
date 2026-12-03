@@ -1,4 +1,5 @@
 import React from "react"
+import { getDictionary, type Locale } from "@/i18n"
 import { ChevronDownIcon } from "lucide-react"
 
 import { Button } from "@/components/base/ui/button"
@@ -11,16 +12,20 @@ import {
 export function CollapsibleList<T>({
   items,
   max = 3,
+  locale = "en",
 
   keyExtractor,
   renderItem,
 }: {
   items: T[]
   max?: number
+  locale?: Locale
 
   keyExtractor?: (item: T) => string
   renderItem: (item: T) => React.ReactNode
 }) {
+  const t = getDictionary(locale)
+
   return (
     <Collapsible className="group/collapsible">
       <ul>
@@ -61,11 +66,11 @@ export function CollapsibleList<T>({
                 size="sm"
               >
                 <span className="hidden group-data-closed/collapsible:block">
-                  Show more
+                  {t.common.showMore}
                 </span>
 
                 <span className="hidden group-data-open/collapsible:block">
-                  Show less
+                  {t.common.showLess}
                 </span>
 
                 <ChevronDownIcon className="group-data-open/collapsible:rotate-180" />

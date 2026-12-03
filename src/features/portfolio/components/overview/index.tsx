@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { urlToName } from "@/utils/url"
 import {
   LinkIcon,
@@ -7,7 +8,8 @@ import {
   VenusIcon,
 } from "lucide-react"
 
-import { USER } from "@/features/portfolio/data/user"
+import { getUser } from "@/features/portfolio/data/localized"
+import { USER as USER_EN } from "@/features/portfolio/data/user"
 import type { User } from "@/features/portfolio/types/user"
 
 import { Panel, PanelContent } from "../panel"
@@ -22,10 +24,13 @@ import {
 import { JobItem } from "./job-item"
 import { PhoneItem } from "./phone-item"
 
-export function Overview() {
+export function Overview({ locale }: { locale: Locale }) {
+  const USER = getUser(locale)
+  const t = getDictionary(locale).overview
+
   return (
     <Panel className="screen-line-bottom-none">
-      <h2 className="sr-only">Overview</h2>
+      <h2 className="sr-only">{t.heading}</h2>
 
       <PanelContent className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
         {USER.jobs.map((job, index) => {
@@ -36,6 +41,7 @@ export function Overview() {
               company={job.company}
               website={job.website}
               experienceId={job.experienceId}
+              atLabel={t.at}
             />
           )
         })}
@@ -46,8 +52,8 @@ export function Overview() {
           </IntroItemIcon>
           <IntroItemContent>
             <IntroItemLink
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(USER.address)}`}
-              aria-label={`Location: ${USER.address}`}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(USER_EN.address)}`}
+              aria-label={t.location(USER.address)}
             >
               {USER.address}
             </IntroItemLink>
@@ -67,7 +73,7 @@ export function Overview() {
           <IntroItemContent>
             <IntroItemLink
               href={USER.website}
-              aria-label={`Personal website: ${urlToName(USER.website)}`}
+              aria-label={t.personalWebsite(urlToName(USER.website))}
             >
               {urlToName(USER.website)}
             </IntroItemLink>
@@ -76,7 +82,7 @@ export function Overview() {
 
         <IntroItem>
           <IntroItemIcon>{getGenderIcon(USER.gender)}</IntroItemIcon>
-          <IntroItemContent aria-label={`Pronouns: ${USER.pronouns}`}>
+          <IntroItemContent aria-label={t.pronouns(USER.pronouns)}>
             {USER.pronouns}
           </IntroItemContent>
         </IntroItem>
