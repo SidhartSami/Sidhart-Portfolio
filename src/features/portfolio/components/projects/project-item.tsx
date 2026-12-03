@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { getDictionary, type Locale } from "@/i18n"
 import { addQueryParams } from "@/utils/url"
 import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react"
 
@@ -25,10 +26,13 @@ import type { Project } from "../../types/projects"
 export function ProjectItem({
   className,
   project,
+  locale,
 }: {
   className?: string
   project: Project
+  locale: Locale
 }) {
+  const t = getDictionary(locale)
   const { start, end } = project.period
   const isOngoing = !end
   const isSinglePeriod = end === start
@@ -61,20 +65,20 @@ export function ProjectItem({
                   {project.title}
                 </h3>
                 {project.badge && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground border border-line">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-line bg-accent-muted px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
                     {project.badge}
                   </span>
                 )}
               </div>
 
               {project.tagline && (
-                <p className="mb-1.5 text-xs text-foreground/80 font-medium">
+                <p className="mb-1.5 text-xs font-medium text-foreground/80">
                   {project.tagline}
                 </p>
               )}
 
               <dl className="text-sm text-muted-foreground">
-                <dt className="sr-only">Period</dt>
+                <dt className="sr-only">{t.projects.period}</dt>
                 <dd className="flex items-center gap-0.5">
                   <span>{start}</span>
                   {!isSinglePeriod && (
@@ -83,7 +87,7 @@ export function ProjectItem({
                       {isOngoing ? (
                         <InfinityIcon
                           className="size-4.5 translate-y-[0.5px]"
-                          aria-label="Present"
+                          aria-label={t.common.present}
                         />
                       ) : (
                         <span>{end}</span>
@@ -102,14 +106,14 @@ export function ProjectItem({
                     href={addQueryParams(project.link, UTM_PARAMS)}
                     target="_blank"
                     rel="noopener"
-                    aria-label="Open project"
+                    aria-label={t.projects.openProject}
                   >
                     <LinkIcon className="pointer-events-none size-4" />
                   </a>
                 }
               />
               <TooltipContent>
-                <p>Open project</p>
+                <p>{t.projects.openProject}</p>
               </TooltipContent>
             </Tooltip>
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import { useDictionary, useLocale } from "@/i18n/use-locale"
 import { ArrowRightIcon } from "lucide-react"
 import { useInView, usePageInView } from "motion/react"
 
@@ -24,12 +25,8 @@ import {
   TestimonialAvatarRing,
   TestimonialQuote,
 } from "@/registry/transformed/components/testimonial"
+import { getTestimonials } from "@/features/portfolio/data/localized"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
-import {
-  TESTIMONIALS,
-  TESTIMONIALS_1,
-  TESTIMONIALS_2,
-} from "@/features/portfolio/data/testimonials"
 import type { Testimonial as TestimonialType } from "@/features/portfolio/types/testimonials"
 
 import { Panel, PanelContent } from "./panel"
@@ -43,8 +40,10 @@ export function Testimonials() {
   const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
   const play = isPageInView && isInView && isDesktop
 
-  const row1Data = [...TESTIMONIALS_1, ...TESTIMONIALS_1]
-  const row2Data = [...TESTIMONIALS_2, ...TESTIMONIALS_2]
+  const t = useDictionary().testimonials
+  const { all, rows } = getTestimonials(useLocale())
+  const row1Data = [...rows[0], ...rows[0]]
+  const row2Data = [...rows[1], ...rows[1]]
 
   return (
     <Panel ref={ref} id={ID}>
@@ -52,9 +51,9 @@ export function Testimonials() {
       <div className="h-4" />
       <div className="screen-line-bottom-border screen-line-bottom h-px" />
 
-      <div className="flex items-center justify-center py-4">
+      <div className="flex flex-col items-center justify-center gap-2 py-4">
         <h2 className="text-center text-sm/none font-medium text-muted-foreground">
-          Recommended by Mentors & Faculty at{" "}
+          {t.recommendedBy}{" "}
           <a
             href={SOCIAL.linkedin.href}
             target="_blank"
@@ -65,13 +64,18 @@ export function Testimonials() {
             FAST-NUCES
           </a>
         </h2>
+        {t.translatedNote && (
+          <p className="text-center text-xs/none text-muted-foreground">
+            {t.translatedNote}
+          </p>
+        )}
       </div>
 
       <div className="screen-line-bottom h-px" />
 
       {/* Mobile vertical list */}
       <div className="grid gap-3 py-4 sm:hidden">
-        {TESTIMONIALS.map((item) => (
+        {all.map((item) => (
           <TestimonialItem
             key={item.authorName}
             className="screen-line-top screen-line-bottom"
@@ -108,7 +112,7 @@ export function Testimonials() {
               target="_blank"
               rel="noopener"
             >
-              All recommendations on LinkedIn
+              {t.allOnLinkedIn}
               <ArrowRightIcon className="size-3.5" />
             </a>
           }

@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { addQueryParams } from "@/utils/url"
 
 import { UTM_PARAMS } from "@/config/site"
@@ -15,10 +16,12 @@ import { Panel, PanelContent } from "@/features/portfolio/components/panel"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
-export function SocialLinks() {
+export function SocialLinks({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).social
+
   return (
     <Panel>
-      <h2 className="sr-only">Social Links</h2>
+      <h2 className="sr-only">{t.heading}</h2>
 
       <PanelContent>
         <ul className="flex flex-wrap gap-2">
@@ -55,7 +58,7 @@ export function SocialLinks() {
       </PanelContent>
 
       <HandwrittenNote className="-top-4 right-full mr-4 hidden w-20 flex-col items-end lg:flex">
-        <span className="-rotate-6">follow me</span>
+        <span className="-rotate-6">{t.followMe}</span>
         <HandwrittenArrow className="size-7 translate-x-3 -scale-x-100 -rotate-6" />
       </HandwrittenNote>
     </Panel>

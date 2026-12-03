@@ -1,6 +1,14 @@
 "use client"
 
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react"
+import {
+  getDictionary,
+  LOCALE_ROOTS,
+  localizeHref,
+  type Dictionary,
+  type Locale,
+} from "@/i18n"
+import { useLocale } from "@/i18n/use-locale"
 import { useRouter } from "@bprogress/next/app"
 import {
   BoxIcon,
@@ -13,6 +21,7 @@ import {
   FlaskConicalIcon,
   GraduationCapIcon,
   HeartHandshakeIcon,
+  LanguagesIcon,
   LayersIcon,
   MonitorIcon,
   MoonStarIcon,
@@ -36,9 +45,11 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
-import { AWARDS } from "@/features/portfolio/data/awards"
-import { PROJECTS } from "@/features/portfolio/data/projects"
-import { RESEARCH_PAPERS } from "@/features/portfolio/data/research"
+import {
+  getAwards,
+  getProjects,
+  getResearchPapers,
+} from "@/features/portfolio/data/localized"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 import { SearchIcon } from "./icons"
@@ -58,144 +69,166 @@ type CommandLinkItem = {
   openInNewTab?: boolean
 }
 
-const PORTFOLIO_LINKS: CommandLinkItem[] = [
-  {
-    title: "Hello",
-    href: "/#hello",
-    kind: "page",
-    icon: <TextInitialIcon />,
-    keywords: ["about", "bio", "intro"],
-  },
-  {
-    title: "Recommendations",
-    href: "/#testimonials",
-    kind: "page",
-    icon: <QuoteIcon strokeWidth={1.5} />,
-    keywords: [
-      "testimonials",
-      "mentors",
-      "teachers",
-      "faculty",
-      "reviews",
-      "recommendations",
-    ],
-  },
-  {
-    title: "Stack",
-    href: "/#stack",
-    kind: "page",
-    icon: <LayersIcon />,
-    keywords: ["tech stack", "skills", "technologies", "tools", "languages"],
-  },
-  {
-    title: "Projects",
-    href: "/#projects",
-    kind: "page",
+function getPortfolioLinks(
+  pages: Dictionary["commandMenu"]["pages"]
+): CommandLinkItem[] {
+  return [
+    {
+      title: pages.hello,
+      href: "/#hello",
+      kind: "page",
+      icon: <TextInitialIcon />,
+      keywords: ["about", "bio", "intro"],
+    },
+    {
+      title: pages.recommendations,
+      href: "/#testimonials",
+      kind: "page",
+      icon: <QuoteIcon strokeWidth={1.5} />,
+      keywords: [
+        "testimonials",
+        "mentors",
+        "teachers",
+        "faculty",
+        "reviews",
+        "recommendations",
+      ],
+    },
+    {
+      title: pages.stack,
+      href: "/#stack",
+      kind: "page",
+      icon: <LayersIcon />,
+      keywords: ["tech stack", "skills", "technologies", "tools", "languages"],
+    },
+    {
+      title: pages.projects,
+      href: "/#projects",
+      kind: "page",
+      icon: <BoxIcon />,
+      keywords: ["projects", "portfolio", "work", "apps", "code"],
+    },
+    {
+      title: pages.research,
+      href: "/#research",
+      kind: "page",
+      icon: <FlaskConicalIcon />,
+      keywords: [
+        "research",
+        "papers",
+        "publications",
+        "medical imaging",
+        "machine learning",
+      ],
+    },
+    {
+      title: pages.awards,
+      href: "/#awards",
+      kind: "page",
+      icon: <CrownIcon />,
+      keywords: [
+        "awards",
+        "achievements",
+        "honors",
+        "competitions",
+        "hackathon",
+      ],
+    },
+    {
+      title: pages.experience,
+      href: "/#experience",
+      kind: "page",
+      icon: <BriefcaseBusinessIcon />,
+      keywords: [
+        "experience",
+        "teaching assistant",
+        "TA",
+        "work",
+        "jobs",
+        "fast-nuces",
+      ],
+    },
+    {
+      title: pages.volunteering,
+      href: "/#volunteering",
+      kind: "page",
+      icon: <HeartHandshakeIcon />,
+      keywords: ["volunteering", "community", "mission meow", "ml toppers"],
+    },
+    {
+      title: pages.education,
+      href: "/#education",
+      kind: "page",
+      icon: <GraduationCapIcon />,
+      keywords: [
+        "education",
+        "university",
+        "fast nuces",
+        "degree",
+        "academics",
+      ],
+    },
+    {
+      title: pages.certifications,
+      href: "/#certs",
+      kind: "page",
+      icon: <CircleCheckBigIcon />,
+      keywords: [
+        "certifications",
+        "certificates",
+        "google",
+        "ibm",
+        "coursera",
+        "credentials",
+      ],
+    },
+  ]
+}
+
+function getProjectLinkItems(locale: Locale): CommandLinkItem[] {
+  return getProjects(locale).map((project) => ({
+    title: project.title,
+    href: project.link,
+    kind: "link",
     icon: <BoxIcon />,
-    keywords: ["projects", "portfolio", "work", "apps", "code"],
-  },
-  {
-    title: "Research",
+    iconImage: project.logo,
+    keywords: [
+      project.title,
+      project.tagline ?? "",
+      ...(project.skills ?? []),
+    ].filter(Boolean),
+    openInNewTab: true,
+  }))
+}
+
+function getResearchLinkItems(locale: Locale): CommandLinkItem[] {
+  return getResearchPapers(locale).map((paper) => ({
+    title: paper.title,
     href: "/#research",
     kind: "page",
     icon: <FlaskConicalIcon />,
     keywords: [
+      paper.title,
+      paper.venue ?? "",
       "research",
-      "papers",
-      "publications",
-      "medical imaging",
+      "paper",
       "machine learning",
-    ],
-  },
-  {
-    title: "Awards",
-    href: "/#awards",
-    kind: "page",
+      "deep learning",
+      "medical imaging",
+    ].filter(Boolean),
+  }))
+}
+
+function getAwardLinkItems(locale: Locale): CommandLinkItem[] {
+  return getAwards(locale).map((award) => ({
+    title: `${award.title} — ${award.prize}`,
+    href: award.referenceLink ?? "/#awards",
+    kind: award.referenceLink ? "link" : "page",
     icon: <CrownIcon />,
-    keywords: ["awards", "achievements", "honors", "competitions", "hackathon"],
-  },
-  {
-    title: "Experience",
-    href: "/#experience",
-    kind: "page",
-    icon: <BriefcaseBusinessIcon />,
-    keywords: [
-      "experience",
-      "teaching assistant",
-      "TA",
-      "work",
-      "jobs",
-      "fast-nuces",
-    ],
-  },
-  {
-    title: "Volunteering",
-    href: "/#volunteering",
-    kind: "page",
-    icon: <HeartHandshakeIcon />,
-    keywords: ["volunteering", "community", "mission meow", "ml toppers"],
-  },
-  {
-    title: "Education",
-    href: "/#education",
-    kind: "page",
-    icon: <GraduationCapIcon />,
-    keywords: ["education", "university", "fast nuces", "degree", "academics"],
-  },
-  {
-    title: "Certifications",
-    href: "/#certs",
-    kind: "page",
-    icon: <CircleCheckBigIcon />,
-    keywords: [
-      "certifications",
-      "certificates",
-      "google",
-      "ibm",
-      "coursera",
-      "credentials",
-    ],
-  },
-]
-
-const PROJECT_LINK_ITEMS: CommandLinkItem[] = PROJECTS.map((project) => ({
-  title: project.title,
-  href: project.link,
-  kind: "link",
-  icon: <BoxIcon />,
-  iconImage: project.logo,
-  keywords: [
-    project.title,
-    project.tagline ?? "",
-    ...(project.skills ?? []),
-  ].filter(Boolean),
-  openInNewTab: true,
-}))
-
-const RESEARCH_LINK_ITEMS: CommandLinkItem[] = RESEARCH_PAPERS.map((paper) => ({
-  title: paper.title,
-  href: "/#research",
-  kind: "page",
-  icon: <FlaskConicalIcon />,
-  keywords: [
-    paper.title,
-    paper.venue ?? "",
-    "research",
-    "paper",
-    "machine learning",
-    "deep learning",
-    "medical imaging",
-  ].filter(Boolean),
-}))
-
-const AWARD_LINK_ITEMS: CommandLinkItem[] = AWARDS.map((award) => ({
-  title: `${award.title} — ${award.prize}`,
-  href: award.referenceLink ?? "/#awards",
-  kind: award.referenceLink ? "link" : "page",
-  icon: <CrownIcon />,
-  keywords: [award.title, award.prize, award.grade, "award", "hackathon"],
-  openInNewTab: Boolean(award.referenceLink),
-}))
+    keywords: [award.title, award.prize, award.grade, "award", "hackathon"],
+    openInNewTab: Boolean(award.referenceLink),
+  }))
+}
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
   title: item.title,
@@ -205,21 +238,33 @@ const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
   openInNewTab: true,
 }))
 
-const OTHER_LINK_ITEMS: CommandLinkItem[] = [
-  {
-    title: "Download vCard",
-    href: "/vcard",
-    kind: "command",
-    icon: <DownloadIcon />,
-  },
-  {
-    title: "llms.txt (AI & Agent Documentation)",
-    href: "/llms.txt",
-    kind: "link",
-    icon: <FileTextIcon />,
-    openInNewTab: true,
-  },
-]
+function getOtherLinkItems(t: Dictionary["commandMenu"]): CommandLinkItem[] {
+  return [
+    {
+      title: t.downloadVcard,
+      href: "/vcard",
+      kind: "command",
+      icon: <DownloadIcon />,
+    },
+    {
+      title: t.llmsTxt,
+      href: "/llms.txt",
+      kind: "link",
+      icon: <FileTextIcon />,
+      openInNewTab: true,
+    },
+  ]
+}
+
+function getLanguageLinkItems(): CommandLinkItem[] {
+  return (["en", "zh"] as const).map((locale) => ({
+    title: getDictionary(locale).language.name,
+    href: LOCALE_ROOTS[locale],
+    kind: "page",
+    icon: <LanguagesIcon />,
+    keywords: ["language", "chinese", "english", "中文", "英文", "语言"],
+  }))
+}
 
 export function CommandMenu({
   enabledHotkeys = false,
@@ -229,6 +274,24 @@ export function CommandMenu({
   const router = useRouter()
 
   const { setTheme } = useTheme()
+
+  const locale = useLocale()
+  const t = getDictionary(locale).commandMenu
+
+  const groups = useMemo(() => {
+    // Section anchors like "/#projects" must stay inside the current locale.
+    const localize = (links: CommandLinkItem[]) =>
+      links.map((link) => ({ ...link, href: localizeHref(link.href, locale) }))
+
+    return {
+      portfolio: localize(getPortfolioLinks(t.pages)),
+      projects: getProjectLinkItems(locale),
+      research: localize(getResearchLinkItems(locale)),
+      awards: localize(getAwardLinkItems(locale)),
+      other: getOtherLinkItems(t),
+      language: getLanguageLinkItems(),
+    }
+  }, [locale, t])
 
   const [open, setOpen] = useState(false)
 
@@ -325,51 +388,51 @@ export function CommandMenu({
 
         <div className="rounded-xl bg-background ring-1 ring-border">
           <CommandList className="min-h-80 scroll-fade">
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>{t.empty}</CommandEmpty>
 
             <CommandLinkGroup
-              heading="Portfolio"
-              links={PORTFOLIO_LINKS}
+              heading={t.groups.portfolio}
+              links={groups.portfolio}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Projects"
-              links={PROJECT_LINK_ITEMS}
+              heading={t.groups.projects}
+              links={groups.projects}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Research"
-              links={RESEARCH_LINK_ITEMS}
+              heading={t.groups.research}
+              links={groups.research}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Awards"
-              links={AWARD_LINK_ITEMS}
+              heading={t.groups.awards}
+              links={groups.awards}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
             <CommandLinkGroup
-              heading="Social Links"
+              heading={t.groups.social}
               links={SOCIAL_LINK_ITEMS}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
 
-            <CommandGroup heading="Theme">
+            <CommandGroup heading={t.groups.theme}>
               <CommandMenuItem
                 keywords={["theme"]}
                 onHighlight={handleCommandHighlight}
                 onSelect={createThemeHandler("light")}
               >
                 <SunMediumIcon />
-                Light
+                {t.theme.light}
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["theme"]}
@@ -377,7 +440,7 @@ export function CommandMenu({
                 onSelect={createThemeHandler("dark")}
               >
                 <MoonStarIcon />
-                Dark
+                {t.theme.dark}
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["theme"]}
@@ -385,20 +448,30 @@ export function CommandMenu({
                 onSelect={createThemeHandler("system")}
               >
                 <MonitorIcon />
-                System
+                {t.theme.system}
               </CommandMenuItem>
             </CommandGroup>
 
             <CommandLinkGroup
-              heading="Other"
-              links={OTHER_LINK_ITEMS}
+              heading={t.groups.language}
+              links={groups.language}
+              onLinkHighlight={handleLinkHighlight}
+              onLinkSelect={handleOpenLink}
+            />
+
+            <CommandLinkGroup
+              heading={t.groups.other}
+              links={groups.other}
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
           </CommandList>
         </div>
 
-        <CommandMenuFooter selectedCommandKind={selectedCommandKind} />
+        <CommandMenuFooter
+          selectedCommandKind={selectedCommandKind}
+          labels={t.actions}
+        />
       </CommandDialog>
     </>
   )
@@ -407,6 +480,8 @@ export function CommandMenu({
 export default CommandMenu
 
 function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
+  const t = getDictionary(useLocale()).commandMenu
+
   return (
     <Button
       data-slot="command-menu-trigger"
@@ -417,7 +492,9 @@ function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
     >
       <SearchIcon />
 
-      <span className="font-sans text-sm/4 font-medium sm:hidden">Search…</span>
+      <span className="font-sans text-sm/4 font-medium sm:hidden">
+        {t.search}
+      </span>
 
       <KbdGroup className="hidden gap-0.75 sm:in-[.os-macos_&]:flex">
         <Kbd className="w-5 min-w-auto">⌘</Kbd>
@@ -434,6 +511,7 @@ function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
 
 function CommandMenuInput() {
   const [searchValue, setSearchValue] = useState("")
+  const t = getDictionary(useLocale()).commandMenu
 
   useEffect(() => {
     if (searchValue.length >= 2) {
@@ -453,7 +531,7 @@ function CommandMenuInput() {
 
   return (
     <CommandInput
-      placeholder="Type a command or search…"
+      placeholder={t.placeholder}
       value={searchValue}
       onValueChange={setSearchValue}
     />
@@ -539,16 +617,12 @@ function CommandLinkGroup({
   )
 }
 
-const ENTER_ACTION_LABELS: Record<CommandKind, string> = {
-  command: "Run command",
-  page: "Go to page",
-  link: "Open link",
-}
-
 function CommandMenuFooter({
   selectedCommandKind,
+  labels,
 }: {
   selectedCommandKind: CommandKind | null
+  labels: Record<CommandKind, string>
 }) {
   return (
     <>
@@ -560,7 +634,7 @@ function CommandMenuFooter({
         </span>
 
         <div className="flex items-center gap-2 max-sm:hidden">
-          <span>{ENTER_ACTION_LABELS[selectedCommandKind ?? "page"]}</span>
+          <span>{labels[selectedCommandKind ?? "page"]}</span>
           <Kbd>
             <CornerDownLeftIcon />
           </Kbd>

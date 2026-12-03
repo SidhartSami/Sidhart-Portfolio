@@ -1,6 +1,7 @@
 "use client"
 
 import { use } from "react"
+import { useDictionary } from "@/i18n/use-locale"
 import { format } from "date-fns"
 import { LoaderIcon } from "lucide-react"
 
@@ -25,6 +26,7 @@ export function GitHubContributionGraph({
   contributions: Promise<Activity[]>
 }) {
   const data = use(contributions)
+  const t = useDictionary().github
 
   return (
     <ContributionGraph
@@ -33,11 +35,11 @@ export function GitHubContributionGraph({
       blockSize={12}
       blockMargin={2}
       blockRadius={0}
-      aria-label="GitHub Contributions Graph"
+      aria-label={t.graphLabel}
     >
       <ContributionGraphCalendar
         className="px-4 **:data-[slot=month-labels]:text-muted-foreground"
-        title="GitHub Contributions"
+        title={t.heading}
         aria-hidden
       >
         {({ activity, dayIndex, weekIndex }) => (
@@ -55,8 +57,10 @@ export function GitHubContributionGraph({
             />
             <TooltipContent className="font-sans">
               <p>
-                {activity.count} contribution{activity.count > 1 ? "s" : null}{" "}
-                on {format(new Date(activity.date), "dd.MM.yyyy")}
+                {t.contributionsOn(
+                  activity.count,
+                  format(new Date(activity.date), "dd.MM.yyyy")
+                )}
               </p>
             </TooltipContent>
           </Tooltip>
@@ -67,8 +71,7 @@ export function GitHubContributionGraph({
         <ContributionGraphTotalCount>
           {({ totalCount }) => (
             <div className="text-muted-foreground">
-              {totalCount.toLocaleString("en")} contributions in the past 365
-              days.
+              {t.totalInPastYear(totalCount.toLocaleString("en"))}
             </div>
           )}
         </ContributionGraphTotalCount>

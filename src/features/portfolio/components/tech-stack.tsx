@@ -1,16 +1,20 @@
-import { TECH_STACK } from "../data/tech-stack"
+import { getDictionary, type Locale } from "@/i18n"
+
+import { getTechStack } from "../data/localized"
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { Panel, PanelHeader, PanelTitle } from "./panel"
 import { PanelTitleCopy } from "./panel-title-copy"
 
 const ID = "stack"
 
-export function TechStack() {
+export function TechStack({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale)
+
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Stack</a>
+          <a href={`#${ID}`}>{t.sections.stack}</a>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
@@ -21,7 +25,7 @@ export function TechStack() {
           aria-hidden
         />
 
-        {Object.entries(groupByCategory(TECH_STACK)).map(
+        {Object.entries(groupByCategory(getTechStack(locale))).map(
           ([category, items], index) => {
             const categoryId = `${ID}-${category
               .toLowerCase()
@@ -43,7 +47,7 @@ export function TechStack() {
                   >
                     {(index + 1).toString().padStart(2, "0")}
                   </span>
-                  {category}
+                  {t.stackCategories[category] ?? category}
                 </div>
 
                 <ul

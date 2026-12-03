@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { FlaskConicalIcon, Paperclip } from "lucide-react"
 
 import { Tag } from "@/components/ui/tag"
@@ -22,10 +23,14 @@ import type { ResearchPaper } from "../../data/research"
 export function ResearchItem({
   className,
   paper,
+  locale,
 }: {
   className?: string
   paper: ResearchPaper
+  locale: Locale
 }) {
+  const t = getDictionary(locale)
+  const listSeparator = locale === "zh" ? "、" : ", "
   return (
     <Collapsible className={className} defaultOpen={paper.isExpanded}>
       <div className="group/research flex items-center hover:bg-accent-muted">
@@ -49,13 +54,14 @@ export function ResearchItem({
 
               {paper.collaborators && paper.collaborators.length > 0 && (
                 <p className="mb-1 text-xs font-medium text-muted-foreground">
-                  Collaborator: {paper.collaborators.join(", ")}
+                  {t.research.collaborator}{" "}
+                  {paper.collaborators.join(listSeparator)}
                 </p>
               )}
 
               {paper.supervisors && paper.supervisors.length > 0 && (
                 <p className="mb-1 text-xs font-medium text-muted-foreground">
-                  Supervisors: {paper.supervisors.join(" · ")}
+                  {t.research.supervisors} {paper.supervisors.join(" · ")}
                 </p>
               )}
             </div>
@@ -69,14 +75,14 @@ export function ResearchItem({
                       href={paper.referenceLink}
                       target="_blank"
                       rel="noopener"
-                      aria-label="Open reference attachment"
+                      aria-label={t.common.openReferenceAttachment}
                     >
                       <Paperclip />
                     </a>
                   }
                 />
                 <TooltipContent>
-                  <p>Open reference attachment</p>
+                  <p>{t.common.openReferenceAttachment}</p>
                 </TooltipContent>
               </Tooltip>
             )}

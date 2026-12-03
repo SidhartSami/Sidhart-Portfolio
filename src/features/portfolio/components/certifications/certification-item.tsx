@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { getDictionary, type Locale } from "@/i18n"
 import { format } from "date-fns"
 import { CircleCheckBigIcon, Paperclip } from "lucide-react"
 
@@ -43,10 +44,13 @@ const ISSUER_ICONS: Record<string, React.ReactNode> = {
 export function CertificationItem({
   className,
   certification,
+  locale,
 }: {
   className?: string
   certification: Certification
+  locale: Locale
 }) {
+  const t = getDictionary(locale).certifications
   return (
     <div
       className={cn(
@@ -106,14 +110,14 @@ export function CertificationItem({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="relative z-10 flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
-                      aria-label="Verify Certificate"
+                      aria-label={t.verify}
                     >
                       <Paperclip />
                     </a>
                   }
                 />
                 <TooltipContent>
-                  <p>Verify Certificate</p>
+                  <p>{t.verify}</p>
                 </TooltipContent>
               </Tooltip>
             )}
@@ -125,7 +129,7 @@ export function CertificationItem({
 
           <dl className="flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground">
             <div>
-              <dt className="sr-only">Issued by</dt>
+              <dt className="sr-only">{t.issuedBy}</dt>
               <dd>
                 <span aria-hidden>@</span>
                 <span className="ml-0.5">{certification.issuer}</span>
@@ -139,7 +143,7 @@ export function CertificationItem({
             />
 
             <div>
-              <dt className="sr-only">Issued on</dt>
+              <dt className="sr-only">{t.issuedOn}</dt>
               <dd>
                 <time
                   dateTime={new Date(certification.issueDate).toISOString()}
@@ -157,7 +161,7 @@ export function CertificationItem({
                   aria-hidden
                 />
                 <div>
-                  <dt className="sr-only">Credential ID</dt>
+                  <dt className="sr-only">{t.credentialId}</dt>
                   <dd>ID: {certification.credentialID}</dd>
                 </div>
               </>

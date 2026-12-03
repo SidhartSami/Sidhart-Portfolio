@@ -1,3 +1,5 @@
+import { getDictionary, type Locale } from "@/i18n"
+
 import { CollapsibleList } from "@/components/collapsible-list"
 import {
   Panel,
@@ -6,18 +8,20 @@ import {
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
+import { getCertifications } from "@/features/portfolio/data/localized"
 
 import { CertificationItem } from "./certification-item"
 
 const ID = "certs"
 
-export function Certifications() {
+export function Certifications({ locale }: { locale: Locale }) {
+  const CERTIFICATIONS = getCertifications(locale)
+
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Certifications</a>
+          <a href={`#${ID}`}>{getDictionary(locale).sections.certifications}</a>
           <PanelTitleSup>({CERTIFICATIONS.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
@@ -26,7 +30,10 @@ export function Certifications() {
       <CollapsibleList
         items={CERTIFICATIONS}
         max={6}
-        renderItem={(item) => <CertificationItem certification={item} />}
+        locale={locale}
+        renderItem={(item) => (
+          <CertificationItem certification={item} locale={locale} />
+        )}
       />
     </Panel>
   )

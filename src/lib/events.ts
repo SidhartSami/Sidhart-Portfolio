@@ -10,6 +10,7 @@ const eventSchema = z.object({
     "copy_email",
     "copy_phone_number",
     "play_name_pronunciation",
+    "switch_language",
     "open_command_menu",
     "command_menu_search",
     "command_menu_action",

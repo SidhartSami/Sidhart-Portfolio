@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useId, useState } from "react"
+import { getDictionary, type Locale } from "@/i18n"
+import { useLocale } from "@/i18n/use-locale"
 
 import { InlineScript } from "@/components/inline-script"
 
@@ -14,6 +16,9 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
     hands: `lt-hands-${uid}`,
   }
 
+  const locale = useLocale()
+  const labels = getClockLabels(locale)
+
   const [timeString, setTimeString] = useState<string>("")
   const [diffText, setDiffText] = useState<string>("")
   // Deterministic 12:00 for SSR; the inline script corrects it before paint.
@@ -23,7 +28,7 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
 
   useEffect(() => {
     const updateTime = () => {
-      const { time, hour, minute, diff } = computeClock(timeZone)
+      const { time, hour, minute, diff } = computeClock(timeZone, labels)
       setTimeString(time)
       setHandsPath(clockHandsPath(hour, minute))
       setDiffText(diff)
@@ -33,7 +38,9 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
     const interval = setInterval(updateTime, 60000)
 
     return () => clearInterval(interval)
-  }, [timeZone])
+    // `labels` is derived from `locale`, so depending on the locale is enough.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeZone, locale])
 
   return (
     <IntroItem>
@@ -67,7 +74,7 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
         </span>
       </IntroItemContent>
 
-      <InlineScript html={getInlineScript(timeZone, ids)} />
+      <InlineScript html={getInlineScript(timeZone, ids, labels)} />
     </IntroItem>
   )
 }
@@ -91,9 +98,10 @@ function clockHandsPath(hour: number, minute: number) {
 
 // Self-contained (globals only) so it can be serialized via `.toString()` into
 // the pre-hydration script as well as called directly from the effect.
-function computeClock(timeZone: string) {
+function computeClock(timeZone: string, labels: ClockLabels) {
   const now = new Date()
 
+  // Always formatted in en-US: hour/minute are parsed back out of this string.
   const time = new Intl.DateTimeFormat("en-US", {
     timeZone,
     hour: "2-digit",
@@ -113,8 +121,11 @@ function computeClock(timeZone: string) {
   const hoursDiff = Math.abs(targetOffset - viewerOffset) / 60
   const diff =
     hoursDiff < 1
-      ? " // same time"
-      : ` // ${Math.floor(hoursDiff)}h ${targetOffset > viewerOffset ? "ahead" : "behind"}`
+      ? labels.same
+      : (targetOffset > viewerOffset ? labels.ahead : labels.behind).replace(
+          "{h}",
+          String(Math.floor(hoursDiff))
+        )
 
   return { time, hour, minute, diff }
 }
@@ -125,16 +136,25 @@ type CurrentLocalTimeItemProps = {
 
 type ClockIds = { time: string; diff: string; hands: string }
 
+/** Plain strings with an `{h}` placeholder, so they survive serialization. */
+type ClockLabels = { same: string; ahead: string; behind: string }
+
+function getClockLabels(locale: Locale): ClockLabels {
+  const t = getDictionary(locale).overview
+  return { same: t.sameTime, ahead: t.hoursAhead, behind: t.hoursBehind }
+}
+
 // Shared `compute`/`handsPath` are passed as arguments rather than referenced
 // because this body is serialized via `.toString()` (globals + args only).
 function runClockScript(
   timeZone: string,
   ids: ClockIds,
+  labels: ClockLabels,
   compute: typeof computeClock,
   handsPath: typeof clockHandsPath
 ) {
   try {
-    const { time, diff, hour, minute } = compute(timeZone)
+    const { time, diff, hour, minute } = compute(timeZone, labels)
     const t = document.getElementById(ids.time)
     if (t) t.textContent = time
     const d = document.getElementById(ids.diff)
@@ -147,6 +167,6 @@ function runClockScript(
 // Blocking inline script that paints the viewer-local clock before hydration
 // (Next.js "prevent flash before hydration"). Sharing `computeClock` with the
 // effect guarantees the pre-hydration value matches what React renders.
-function getInlineScript(timeZone: string, ids: ClockIds) {
-  return `(${runClockScript.toString()})(${JSON.stringify(timeZone)},${JSON.stringify(ids)},${computeClock.toString()},${clockHandsPath.toString()})`
+function getInlineScript(timeZone: string, ids: ClockIds, labels: ClockLabels) {
+  return `(${runClockScript.toString()})(${JSON.stringify(timeZone)},${JSON.stringify(ids)},${JSON.stringify(labels)},${computeClock.toString()},${clockHandsPath.toString()})`
 }

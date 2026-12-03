@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { ChevronDownIcon } from "lucide-react"
 
 import { Button } from "@/components/base/ui/button"
@@ -12,7 +13,7 @@ import {
   PanelTitle,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { getExperiences } from "@/features/portfolio/data/localized"
 import type { Experience } from "@/features/portfolio/types/experiences"
 
 import { ExperienceItem } from "./experience-item"
@@ -20,7 +21,10 @@ import { ExperienceItem } from "./experience-item"
 const ID = "experience"
 const MAX = 3
 
-export function Experiences() {
+export function Experiences({ locale }: { locale: Locale }) {
+  const EXPERIENCES = getExperiences(locale)
+  const t = getDictionary(locale)
+
   if (EXPERIENCES.length === 0) {
     return null
   }
@@ -29,19 +33,25 @@ export function Experiences() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Experience</a>
+          <a href={`#${ID}`}>{t.sections.experience}</a>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
       <div className="pr-2 pl-4">
-        <ExperienceList experiences={EXPERIENCES.slice(0, MAX)} />
+        <ExperienceList
+          experiences={EXPERIENCES.slice(0, MAX)}
+          locale={locale}
+        />
       </div>
 
       {EXPERIENCES.length > MAX && (
         <Collapsible className="group/collapsible">
           <CollapsibleContent render={<div className="pr-2 pl-4" />}>
-            <ExperienceList experiences={EXPERIENCES.slice(MAX)} />
+            <ExperienceList
+              experiences={EXPERIENCES.slice(MAX)}
+              locale={locale}
+            />
           </CollapsibleContent>
 
           <div className="-mt-px flex items-center justify-center py-2">
@@ -53,11 +63,11 @@ export function Experiences() {
                   size="sm"
                 >
                   <span className="hidden group-data-closed/collapsible:block">
-                    Show more
+                    {t.common.showMore}
                   </span>
 
                   <span className="hidden group-data-open/collapsible:block">
-                    Show less
+                    {t.common.showLess}
                   </span>
 
                   <ChevronDownIcon className="group-data-open/collapsible:rotate-180" />
@@ -71,11 +81,21 @@ export function Experiences() {
   )
 }
 
-function ExperienceList({ experiences }: { experiences: Experience[] }) {
+function ExperienceList({
+  experiences,
+  locale,
+}: {
+  experiences: Experience[]
+  locale: Locale
+}) {
   return (
     <>
       {experiences.map((experience) => (
-        <ExperienceItem key={experience.id} experience={experience} />
+        <ExperienceItem
+          key={experience.id}
+          experience={experience}
+          locale={locale}
+        />
       ))}
     </>
   )

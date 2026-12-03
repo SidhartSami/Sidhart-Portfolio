@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useDictionary } from "@/i18n/use-locale"
 import { ArrowUpIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
 
@@ -12,6 +13,7 @@ export function ScrollToTop({
   ...props
 }: React.ComponentProps<"button">) {
   const { scrollY } = useScroll()
+  const t = useDictionary()
 
   const [visible, setVisible] = useState(false)
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down")
@@ -38,7 +40,7 @@ export function ScrollToTop({
       )}
       variant="secondary"
       size="icon-sm"
-      aria-label="Scroll to top"
+      aria-label={t.common.scrollToTop}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       {...props}
     >

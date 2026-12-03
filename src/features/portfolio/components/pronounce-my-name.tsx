@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import { useDictionary } from "@/i18n/use-locale"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -17,6 +18,7 @@ export function PronounceMyName({
   namePronunciationUrl: string
 }) {
   const [play] = useSound(namePronunciationUrl)
+  const t = useDictionary()
 
   const volumeIconRef = useRef<VolumeIconHandle>(null)
 
@@ -37,7 +39,7 @@ export function PronounceMyName({
         className
       )}
       onClick={handlePlayClick}
-      aria-label="Pronounce my name"
+      aria-label={t.profile.pronounceMyName}
     >
       <span className="absolute size-12 pointer-fine:hidden" aria-hidden />
       <VolumeIcon ref={volumeIconRef} className="size-4.5" aria-hidden />

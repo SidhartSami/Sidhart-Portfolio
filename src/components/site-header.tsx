@@ -1,9 +1,10 @@
 import dynamic from "next/dynamic"
-import Link from "next/link"
 
 import { MAIN_NAV } from "@/config/site"
 import { Separator } from "@/components/base/ui/separator"
 import { ChanhDaiMark } from "@/components/chanhdai-mark"
+import { LanguageToggle } from "@/components/language-toggle"
+import { LocalizedLink } from "@/components/localized-link"
 import { NavDesktop } from "@/components/nav-desktop"
 import { NavItemGitHub } from "@/components/nav-item-github"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -19,9 +20,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 max-w-screen overflow-x-clip bg-background px-2">
       <div className="screen-line-top screen-line-bottom mx-auto flex h-(--header-height) items-center gap-2 border-r border-line pr-2 group-has-data-[slot=layout-wide]/layout:container after:z-1 after:bg-border sm:gap-4 md:max-w-3xl">
         <BrandContextMenu>
-          <Link href="/" aria-label="Home">
+          <LocalizedLink href="/" aria-label="Home">
             <ChanhDaiMark className="h-18 shrink-0" />
-          </Link>
+          </LocalizedLink>
         </BrandContextMenu>
 
         <div className="flex-1" />
@@ -37,6 +38,11 @@ export function SiteHeader() {
           <Separator
             orientation="vertical"
             className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
+          />
+          <LanguageToggle />
+          <Separator
+            orientation="vertical"
+            className="mx-2 max-sm:mx-1 data-vertical:h-5 data-vertical:self-center"
           />
           <ThemeToggle />
         </div>

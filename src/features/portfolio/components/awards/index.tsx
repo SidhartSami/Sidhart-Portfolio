@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n"
 import { compareDesc } from "date-fns"
 
 import { CollapsibleList } from "@/components/collapsible-list"
@@ -8,22 +9,23 @@ import {
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { AWARDS } from "@/features/portfolio/data/awards"
+import { getAwards } from "@/features/portfolio/data/localized"
 
 import { AwardItem } from "./award-item"
 
-const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
-  return compareDesc(new Date(a.date), new Date(b.date))
-})
-
 const ID = "awards"
 
-export function Awards() {
+export function Awards({ locale }: { locale: Locale }) {
+  const AWARDS = getAwards(locale)
+  const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
+    return compareDesc(new Date(a.date), new Date(b.date))
+  })
+
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Awards</a>
+          <a href={`#${ID}`}>{getDictionary(locale).sections.awards}</a>
           <PanelTitleSup>({AWARDS.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
@@ -32,8 +34,9 @@ export function Awards() {
       <CollapsibleList
         items={SORTED_AWARDS}
         max={6}
+        locale={locale}
         keyExtractor={(item) => item.id}
-        renderItem={(item) => <AwardItem award={item} />}
+        renderItem={(item) => <AwardItem award={item} locale={locale} />}
       />
     </Panel>
   )

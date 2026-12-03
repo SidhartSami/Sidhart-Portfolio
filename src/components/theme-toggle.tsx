@@ -1,5 +1,6 @@
 "use client"
 
+import { useDictionary } from "@/i18n/use-locale"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
@@ -15,6 +16,7 @@ import { Kbd } from "./ui/kbd"
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
+  const t = useDictionary()
 
   const { setMetaColor } = useMetaColor()
 
@@ -40,7 +42,7 @@ export function ThemeToggle() {
             className="relative touch-manipulation border-none"
             variant="ghost"
             size="icon-sm"
-            aria-label="Toggle mode"
+            aria-label={t.header.toggleMode}
             onClick={() => switchTheme()}
           >
             <span
@@ -57,7 +59,7 @@ export function ThemeToggle() {
       />
       <TooltipContent className="pr-2 pl-3">
         <div className="flex items-center gap-3">
-          Toggle mode
+          {t.header.toggleMode}
           <Kbd>D</Kbd>
         </div>
       </TooltipContent>
