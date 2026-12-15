@@ -19,44 +19,51 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     id: "hcc-cross-modality",
     title:
-      "Reinforcing Intra-operative Tumour Localisation with Weak Supervision from Pre-operative Appearances",
-    venue: "Submitted to a conference (name withheld until acceptance)",
-    referenceLink: "https://arxiv.org/pdf/2610.31253",
+      "Reinforcing intra-operative tumour localisation with weak supervision from pre-operative appearances",
+    badge: "First-author preprint · Under review",
+    referenceLink: "https://arxiv.org/abs/2610.31253",
     collaborators: [
-      "Dr. Shaheer U. Saeed (Queen Mary University of London, formerly UCL)",
+      "Ali Sharjeel",
+      "Sri Atluri",
+      "Miao Zhao",
+      "Caroline Roney",
+      "Eirini Marouli",
+      "Shaheer U. Saeed",
     ],
-    period: {
-      start: "2026",
-    },
+    period: { start: "2026" },
     skills: [
-      "3D Deep Learning",
+      "3D Computer Vision",
+      "Weak Supervision",
       "Domain Adaptation",
       "Reinforcement Learning",
-      "CT & MRI Imaging",
       "PyTorch",
     ],
-    description: `Cross-modality deep learning pipeline detecting hepatocellular carcinoma (HCC) in intra-operative CT when tumours are only clearly visible on pre-operative MRI. Leverages domain adaptation and SPARS reinforcement learning for weakly supervised lesion localisation without pixel-level annotations. Preprint-ready and submitted to a conference (venue withheld until acceptance). Research in collaboration with Dr. Shaheer U. Saeed (Queen Mary University of London, formerly UCL).`,
+    description: `I led the study design, implementation, and experiments in collaboration with researchers at Queen Mary University of London. A tumour-presence classifier trained on pre-operative MRI guides a reinforcement learning agent that searches 3D volumes for hepatocellular carcinoma (HCC). We compared direct transfer to intra-operative CT, few-shot adaptation, and CT-to-synthetic-MRI transfer with an unpaired CycleGAN. Synthetic transfer performed best among the tested approaches on an external HCC cohort, without using paired MRI–CT scans for training.
+
+[Read the arXiv preprint](https://arxiv.org/abs/2610.31253) · [View the research code](https://github.com/SidhartSami/cross-modality-weak-supervision)`,
     isExpanded: true,
   },
   {
     id: "prostate-cancer-segmentation-fyp",
-    title: "Weakly Supervised Prostate MRI Segmentation (FYP)",
-    venue: "Undergraduate Thesis & Research",
+    title: "Weakly supervised 3D prostate cancer segmentation",
+    badge: "Final-year project · In progress",
     supervisors: [
-      "Dr. Anum Qureshi (Internal Supervisor, FAST-NUCES)",
-      "Dr. Shaheer U. Saeed (External Supervisor, QMUL / UCL)",
+      "Dr. Anam Qureshi (FAST-NUCES)",
+      "Dr. Shaheer U. Saeed (Queen Mary University of London)",
     ],
-    period: {
-      start: "2026",
-    },
+    period: { start: "2026" },
     skills: [
+      "3D Segmentation",
+      "Weak Supervision",
       "Reinforcement Learning",
-      "Reward Shaping",
-      "Prostate MRI (PI-CAI)",
-      "Medical Image Analysis",
+      "Anatomical Priors",
       "PyTorch",
     ],
-    description: `Weakly supervised RL system for prostate cancer MRI segmentation using only scan-level labels instead of manual radiologist annotations. Modifies the Competing for Pixels framework with anatomy- and uncertainty-aware reward shaping for improved exploration in complex transition zones. Supervised by Dr. Anum Qureshi (FAST-NUCES) and Dr. Shaheer U. Saeed (QMUL / UCL).`,
-    isExpanded: false,
+    description: `My final-year project compares two weakly supervised approaches to segmenting prostate cancer lesions in 3D MRI using PI-CAI and PROMIS.
+
+- **Reinforcement learning:** A slice-level approach adapted from Competing for Pixels uses anatomy- and uncertainty-aware rewards to guide the agent.
+- **Anatomy-guided segmentation:** A separate non-RL pipeline incorporates anatomical and biophysical priors into lesion segmentation.
+
+Both pipelines are under development.`,
   },
 ]

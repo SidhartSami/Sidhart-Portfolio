@@ -43,10 +43,15 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
 
           <Overview locale={locale} />
           <SocialLinks locale={locale} />
-          <GitHubContributions locale={locale} />
           <Separator />
 
           <Hello locale={locale} />
+          <Separator />
+
+          <Research locale={locale} />
+          <Separator />
+
+          <GitHubContributions locale={locale} />
           <Separator />
 
           <Testimonials />
@@ -56,9 +61,6 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
           <Separator />
 
           <Projects locale={locale} />
-          <Separator />
-
-          <Research locale={locale} />
           <Separator />
 
           <Awards locale={locale} />

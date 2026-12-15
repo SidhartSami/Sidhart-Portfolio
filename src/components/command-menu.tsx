@@ -186,19 +186,25 @@ function getPortfolioLinks(
 }
 
 function getProjectLinkItems(locale: Locale): CommandLinkItem[] {
-  return getProjects(locale).map((project) => ({
-    title: project.title,
-    href: project.link,
-    kind: "link",
-    icon: <BoxIcon />,
-    iconImage: project.logo,
-    keywords: [
-      project.title,
-      project.tagline ?? "",
-      ...(project.skills ?? []),
-    ].filter(Boolean),
-    openInNewTab: true,
-  }))
+  return getProjects(locale).flatMap((project) =>
+    project.link
+      ? [
+          {
+            title: project.title,
+            href: project.link,
+            kind: "link",
+            icon: <BoxIcon />,
+            iconImage: project.logo,
+            keywords: [
+              project.title,
+              project.tagline ?? "",
+              ...(project.skills ?? []),
+            ].filter(Boolean),
+            openInNewTab: true,
+          },
+        ]
+      : []
+  )
 }
 
 function getResearchLinkItems(locale: Locale): CommandLinkItem[] {

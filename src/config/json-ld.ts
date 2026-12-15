@@ -33,7 +33,8 @@ export const personJsonLd: Person = {
     "Computer Vision",
     "Reinforcement Learning",
     "Weakly Supervised Learning",
-    "Full Stack Development",
+    "AI Engineering",
+    "Domain Adaptation",
     "Next.js",
     "React",
     "TypeScript",
@@ -42,7 +43,7 @@ export const personJsonLd: Person = {
     "Software Engineering",
     "Data Structures & Algorithms",
   ],
-  alumniOf: {
+  affiliation: {
     "@type": "EducationalOrganization",
     name: "FAST NUCES (National University of Computer and Emerging Sciences)",
     url: "https://khi.nu.edu.pk",

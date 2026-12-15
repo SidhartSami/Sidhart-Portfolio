@@ -42,24 +42,20 @@ export type ExperienceOverride = Partial<
 }
 
 export const USER_ZH: UserOverride = {
-  bio: "AI 研究员与工程师，正在寻找 AI 工程师职位。",
+  bio: "从事计算机视觉、机器学习与 AI 工程的 AI 研究员。",
   flipSentences: [
-    "医学影像与智能体系统方向的 AI 研究员。",
-    "正在寻找 AI 工程师职位。",
-    "FAST-NUCES 卡拉奇校区计算机科学专业学生。",
-    "ACM Coder's Cup '26 AI 黑客松亚军。",
-    "Google AI Seekho 2026 第一名。",
-    "比起空谈计划，我更喜欢动手交付。",
+    "AI 研究员与工程师。",
+    "计算机视觉、机器学习与 AI 工程。",
+    "FAST-NUCES 卡拉奇校区计算机科学专业，2027 届。",
+    "跨模态肿瘤定位研究的第一作者。",
   ],
   address: "巴基斯坦，卡拉奇",
   pronouns: "他",
-  jobTitle: "AI 研究员 & AI 工程师",
+  jobTitle: "AI 研究员 | 计算机视觉与机器学习 | AI 工程",
   jobs: [{ title: "攻读学士学位" }],
-  about: `- 我是 Sidhart Sami，一名 AI 研究员和工程师，目前在 FAST-NUCES 卡拉奇校区攻读计算机科学，专注于高性能软件与自主智能体（agentic）流水线。
-- 研究兴趣：面向医学影像的弱监督学习与强化学习，以及智能体 AI。我关于 HCC 跨模态检测的论文已完成预印本，并已投稿至学术会议（会议名称在录用前暂不公开）。欢迎查看我的 [Google Scholar](https://scholar.google.com/citations?hl=en&user=YC6W2KEAAAAJ) 主页。
-- **正在寻找 AI 工程师职位。**
-- 热衷于应用机器学习与系统工程，喜欢把有野心的想法打磨成精致、可投入生产的软件。
-- 获得 ACM Coder's Cup '26（FAST NUCES 卡拉奇校区）AI 黑客松亚军；凭借 [LumenPath](https://github.com/SidhartSami/lumenpath-indoor-ar-nav)（无需硬件的室内 AR 导航）在 1,200 多名报名者中获得 Google AI Seekho 2026 第一名；入选 NASCON'26 3MT 比赛（FAST-NUCES 伊斯兰堡校区）优秀名单。同时也是 [Burst](https://github.com/SidhartSami/Burst) 的作者。`,
+  about: `- 我是 Sidhart Sami，一名 AI 研究员和工程师，目前在 FAST-NUCES 卡拉奇校区攻读计算机科学（2027 届）。我关注计算机视觉、弱监督学习，以及模型在新数据集和成像模态上的迁移表现。
+- 我是[跨模态肿瘤定位预印本](https://arxiv.org/abs/2610.31253)的第一作者，论文正在审稿。研究使用弱监督和强化学习，将术前 MRI 的线索迁移到术中 CT。也欢迎查看我的 [Google Scholar](https://scholar.google.com/citations?hl=en&user=YC6W2KEAAAAJ) 主页。
+- 我希望毕业后从事研究或 AI 工程工作，并计划于 2028 年攻读研究生。`,
 }
 
 export const EXPERIENCES_ZH: Record<string, ExperienceOverride> = {
@@ -137,20 +133,24 @@ export const RESEARCH_ZH: Record<
   >
 > = {
   "hcc-cross-modality": {
-    venue: "已投稿至学术会议（录用前暂不公开会议名称）",
-    collaborators: ["Dr. Shaheer U. Saeed（伦敦玛丽女王大学，曾任职于 UCL）"],
-    description:
-      "一套跨模态深度学习流水线，用于在术中 CT 上检测肝细胞癌（HCC）。这类肿瘤通常只在术前 MRI 上清晰可见。该方法结合领域自适应与 SPARS 强化学习，在没有像素级标注的情况下实现弱监督病灶定位。论文已完成预印本并投稿至学术会议（录用前暂不公开会议名称）。本研究与 Dr. Shaheer U. Saeed（伦敦玛丽女王大学，曾任职于 UCL）合作完成。",
+    badge: "第一作者预印本 · 审稿中",
+    description: `我与伦敦玛丽女王大学的研究人员合作，负责研究设计、代码实现和实验。我们在术前 MRI 上训练肿瘤存在性分类器，用其输出引导强化学习智能体在三维影像中定位肝细胞癌（HCC）。我们比较了直接迁移至术中 CT、少样本适应，以及使用非配对 CycleGAN 将 CT 转换为合成 MRI 后再定位。在独立 HCC 队列上，合成迁移在所测试方法中表现最佳，且训练不依赖成对的 MRI–CT 扫描。
+
+[阅读 arXiv 预印本](https://arxiv.org/abs/2610.31253) · [查看研究代码](https://github.com/SidhartSami/cross-modality-weak-supervision)`,
   },
   "prostate-cancer-segmentation-fyp": {
-    title: "弱监督前列腺 MRI 分割（本科毕业设计）",
-    venue: "本科毕业论文与研究",
+    title: "弱监督三维前列腺癌分割",
+    badge: "本科毕业设计 · 进行中",
     supervisors: [
-      "Dr. Anum Qureshi（校内导师，FAST-NUCES）",
-      "Dr. Shaheer U. Saeed（校外导师，QMUL / UCL）",
+      "Dr. Anam Qureshi（FAST-NUCES）",
+      "Dr. Shaheer U. Saeed（伦敦玛丽女王大学）",
     ],
-    description:
-      "一套用于前列腺癌 MRI 分割的弱监督强化学习系统，只使用扫描级标签，而不依赖放射科医生的人工标注。在 Competing for Pixels 框架的基础上，引入感知解剖结构与不确定性的奖励塑形，以改善在复杂移行带区域中的探索。由 Dr. Anum Qureshi（FAST-NUCES）和 Dr. Shaheer U. Saeed（QMUL / UCL）指导。",
+    description: `我的毕业设计使用 PI-CAI 和 PROMIS 数据，在三维 MRI 上比较两种弱监督前列腺癌病灶分割方法。
+
+- **强化学习：** 基于 Competing for Pixels 的切片级方法，使用结合解剖结构和不确定性的奖励引导智能体。
+- **解剖引导分割：** 不使用强化学习，以解剖和生物物理先验辅助病灶分割。
+
+两条流程均在开发中。`,
   },
 }
 
