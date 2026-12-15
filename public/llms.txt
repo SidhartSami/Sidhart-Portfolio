@@ -1,11 +1,11 @@
 # Sidhart Sami
 
-> AI Engineer & Full Stack Developer pursuing Computer Science at FAST-NUCES Karachi. Winner of 1st Place at Google AI Seekho 2026 Hackathon (PKR 50,000 for LumenPath). Specializing in AI agent pipelines, machine learning, medical imaging deep learning, and high-performance software engineering.
+> AI researcher and engineer working across computer vision, machine learning, and AI engineering. Computer Science at FAST-NUCES Karachi, Class of 2027.
 
 ## Summary
 
 - **Name**: Sidhart Sami
-- **Role**: AI Engineer & Full Stack Developer
+- **Role**: AI Researcher | Computer Vision & Machine Learning | AI Engineering
 - **University**: FAST-NUCES (National University of Computer and Emerging Sciences), Karachi Campus (2023–2027)
 - **Degree**: Bachelor of Science in Computer Science
 - **Location**: Karachi, Pakistan
@@ -15,22 +15,20 @@
 - **X (Twitter)**: https://x.com/sidhart_builds
 - **Dev.to**: https://dev.to/sidhart_samir
 
+## Selected Research
+
+- [Reinforcing intra-operative tumour localisation with weak supervision from pre-operative appearances](https://arxiv.org/abs/2610.31253): First-author arXiv preprint, under review. Uses a tumour-presence classifier trained on MRI to guide a reinforcement learning agent. Compares direct, few-shot, and synthetic transfer to CT. The synthetic method uses unpaired CT-to-MRI translation. [Research code](https://github.com/SidhartSami/cross-modality-weak-supervision).
+- **Weakly supervised 3D prostate cancer segmentation:** Ongoing final-year project comparing slice-level reinforcement learning and a separate anatomy-guided non-RL pipeline using PI-CAI and PROMIS. Supervised by Dr. Anam Qureshi (FAST-NUCES) and Dr. Shaheer U. Saeed (Queen Mary University of London).
+
 ## Core Technical Skills
 
-- **Languages**: Python, C++, TypeScript, JavaScript, Kotlin, SQL
-- **AI & Machine Learning**: Deep Learning, Reinforcement Learning, Weakly Supervised Learning, Medical Imaging, Computer Vision, Agentic Workflows, PyTorch, Scikit-learn
-- **Web & Mobile**: Next.js, React, Tailwind CSS, FastAPI, Node.js, Jetpack Compose, Android
-- **Databases & Cloud**: PostgreSQL, Supabase, Firebase / Firestore, MongoDB, Docker
+- **Research:** 3D computer vision, weak supervision, reinforcement learning, domain adaptation, experiment design.
+- **AI engineering:** Python, PyTorch, scikit-learn, retrieval benchmarking, FastAPI, SQL, Docker.
 
 ## Featured Projects
 
-- [LumenPath](https://github.com/SidhartSami/lumenpath-indoor-ar-nav): 1st Place Winner — Google AI Seekho 2026 Hackathon. Hardware-free indoor AR navigation built with Next.js 16, React 19, TypeScript, Zustand, Supabase, and native browser motion/orientation APIs.
-- [Burst](https://github.com/SidhartSami/Burst): Multi-interface bandwidth bonding download manager maximizing network throughput via concurrent chunk streaming. Built with Python and FastAPI.
-
-## Research Underway
-
-- **HCC Cross-Modality Detection (ISBI / IPMI 2027)**: Cross-modality pipeline detecting hepatocellular carcinoma (HCC) in intra-operative CT when tumors are only visible on pre-operative MRI. Uses 3D deep learning and SPARS reinforcement learning for weakly supervised lesion localization. Collaboration with Dr. Shaheer U. Saeed (Queen Mary University of London).
-- **Weakly Supervised Prostate MRI Segmentation (FYP)**: Weakly supervised reinforcement learning system requiring only image-level labels for prostate cancer segmentation. Evaluated on public datasets including PI-CAI. Supervised by Dr. Anum Qureshi (FAST-NUCES) and Dr. Shaheer U. Saeed (QMUL).
+- **LumenPath:** First place at the Google AI Seekho 2026 Hackathon for a browser-based indoor AR navigation project.
+- [Burst](https://github.com/SidhartSami/Burst): Multi-interface bandwidth bonding download manager built with Python and FastAPI.
 
 ## Teaching & Leadership
 

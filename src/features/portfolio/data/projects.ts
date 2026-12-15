@@ -10,7 +10,6 @@ export const PROJECTS: Project[] = [
       start: "08.2026",
       end: "08.2026",
     },
-    link: "https://github.com/SidhartSami/lumenpath-indoor-ar-nav",
     skills: [
       "Next.js 16",
       "React 19",
